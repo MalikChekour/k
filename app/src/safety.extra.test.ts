@@ -454,3 +454,20 @@ test('B4 : règles d’interaction étendues (palmier/warfarine, lin/opioïdes, 
   assert.ok(vc.alerts.some(a => a.claimId === 'vitex_agnus_castus-08'));
   assert.ok(!vc.notes.some(n => n.status === 'non_couvert'));
 });
+
+test('marques françaises ajoutées reconnues dans leur classe (sans jamais assimiler Previscan aux coumariniques)', () => {
+  for (const [plant, med] of [
+    ['filipendula_ulmaria', 'Spifen 400'],
+    ['hypericum_perforatum', 'Leeloo'],
+    ['hypericum_perforatum', 'Seropram'],
+    ['linum_usitatissimum', 'Ixprim'],
+    ['trigonella_foenum_graecum', 'Stagid'],
+  ]) {
+    const r = assess(bundle, [plant], { flags: [], meds: [med] });
+    assert.equal(r.unknownMeds.length, 0, `${med} devrait être reconnu`);
+    assert.ok(r.alerts.some(a => a.cause.startsWith('Médicament')), `${plant} + ${med} devrait produire une alerte`);
+  }
+  const prev = assess(bundle, ['hypericum_perforatum'], { flags: [], meds: ['Previscan'] });
+  assert.equal(prev.unknownMeds.length, 0);
+  assert.ok(prev.notes.some(n => n.status === 'non_couvert'));
+});
