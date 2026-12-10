@@ -6,6 +6,30 @@
       "fr": "Adaptogènes",
       "note": "« Adaptogène » est un terme de phytothérapie (issu de la pharmacologie russe du XXe siècle) pour des plantes traditionnellement associées à la fatigue et au stress. Ce n'est pas une catégorie réglementaire de l'Agence européenne des médicaments : seules les indications de la monographie officielle, citées sur chaque fiche, font foi. Pour l'éleuthérocoque, le ginseng et la rhodiole, il s'agit d'un usage traditionnel ; pour le schisandra, l'OMS précise qu'aucun usage n'est étayé par des essais cliniques contrôlés.",
       "plants": ["panax_ginseng", "eleutherococcus_senticosus", "rhodiola_rosea", "schisandra_chinensis"]
+    },
+    {
+      "id": "asteracees",
+      "fr": "Astéracées",
+      "note": "Regroupement botanique (famille des Astéracées, anciennement Composées). Ce filtre est un repère de lecture et n'ajoute aucune affirmation clinique : seules les monographies citées sur chaque fiche font foi. En cas d'allergie connue aux Astéracées, vérifiez les contre-indications dans l'onglet Sécurité.",
+      "plants": ["matricaria_recutita", "silybum_marianum", "echinacea_purpurea", "calendula_officinalis", "taraxacum_officinale", "cynara_scolymus", "carthamus_tinctorius", "artemisia_absinthium", "solidago_virgaurea", "tanacetum_parthenium"]
+    },
+    {
+      "id": "lamiacees",
+      "fr": "Lamiacées",
+      "note": "Regroupement botanique (famille des Lamiacées, plantes aromatiques). Ce filtre est un repère de lecture sans valeur clinique : consultez chaque fiche pour les indications et précautions issues des monographies officielles.",
+      "plants": ["melissa_officinalis", "mentha_piperita", "thymus_vulgaris", "lavandula_angustifolia", "rosmarinus_officinalis", "salvia_officinalis", "scutellaria_baicalensis", "origanum_majorana", "marrubium_vulgare", "orthosiphon_aristatus"]
+    },
+    {
+      "id": "apiacees",
+      "fr": "Apiacées",
+      "note": "Regroupement botanique (famille des Apiacées, anciennement Ombellifères). Ce filtre est un repère de lecture sans valeur clinique : référez-vous aux monographies de chaque fiche, notamment pour les allergies aux Apiacées.",
+      "plants": ["foeniculum_vulgare", "carum_carvi", "angelica_sinensis", "levisticum_officinale", "pimpinella_anisum"]
+    },
+    {
+      "id": "pharmacopee_asiatique",
+      "fr": "Plantes d'Asie",
+      "note": "Regroupement géographique et historique des plantes issues des traditions médicinales d'Asie de l'Est présentes dans la base. Ce regroupement n'ajoute aucune affirmation clinique : seules les sources officielles citées sur chaque fiche font foi.",
+      "plants": ["panax_ginseng", "eleutherococcus_senticosus", "schisandra_chinensis", "rehmannia_glutinosa", "scutellaria_baicalensis", "carthamus_tinctorius", "gentiana_scabra", "ziziphus_jujuba", "angelica_sinensis"]
     }
   ]
 }

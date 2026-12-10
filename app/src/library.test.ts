@@ -87,4 +87,16 @@ test('familles : « Adaptogènes » filtre la liste, répond à la recherche et 
   assert.deepEqual(filterPlants(bundle.plants, '', null, undefined, g.plants).map(p => p.id).sort(), [...g.plants].sort());
   assert.ok(plantIdsForGroupQuery(bundle.groups, 'adaptogene').has('rhodiola_rosea'));
   assert.equal(plantIdsForGroupQuery(bundle.groups, 'ad').size, 0);
+  // toutes les familles ont un identifiant unique, une note non vide et des plantes connues
+  const gIds = new Set<string>();
+  for (const grp of bundle.groups) {
+    assert.ok(!gIds.has(grp.id), grp.id);
+    gIds.add(grp.id);
+    assert.ok(grp.note.length > 20, grp.id);
+    assert.ok(grp.plants.length > 0, grp.id);
+    for (const id of grp.plants) assert.ok(ids.has(id), `${grp.id}: ${id}`);
+  }
+  assert.ok(plantIdsForGroupQuery(bundle.groups, 'asteracee').has('matricaria_recutita'));
+  assert.ok(plantIdsForGroupQuery(bundle.groups, 'lamiacee').has('melissa_officinalis'));
+  assert.ok(plantIdsForGroupQuery(bundle.groups, 'apiacee').has('foeniculum_vulgare'));
 });
