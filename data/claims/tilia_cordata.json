@@ -285,7 +285,7 @@
   {
     "id": "tilia_cordata-add-06",
     "plant": "tilia_cordata",
-    "type": "adverse_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu ; en cas d'effet indésirable, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": "aucune_rapportee",
     "population": null,

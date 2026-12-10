@@ -456,7 +456,7 @@
   {
     "id": "artemisia_absinthium-12",
     "plant": "artemisia_absinthium",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu.",
     "severity": "aucune_rapportee",
     "population": null,

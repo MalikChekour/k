@@ -151,7 +151,7 @@
   {
     "id": "matricaria_recutita-add-01",
     "plant": "matricaria_recutita",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Réactions d'hypersensibilité, dont réactions allergiques graves (dyspnée, œdème de Quincke, collapsus vasculaire, choc anaphylactique), signalées après contact muqueux avec des préparations liquides de camomille. Fréquence inconnue.",
     "severity": "precaution",
     "population": null,

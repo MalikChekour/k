@@ -117,7 +117,7 @@
     },
     {
      "id": "matricaria_recutita-add-01",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Réactions d'hypersensibilité, dont réactions allergiques graves (dyspnée, œdème de Quincke, collapsus vasculaire, choc anaphylactique), signalées après contact muqueux avec des préparations liquides de camomille. Fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -1222,7 +1222,7 @@
     },
     {
      "id": "passiflora_incarnata-add-02",
-     "type": "adverse_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu n'est mentionné ; en cas de réaction indésirable, consulter un médecin ou un professionnel de santé.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -1326,7 +1326,7 @@
     },
     {
      "id": "passiflora_incarnata-add-10",
-     "type": "preparation",
+     "type": "information",
      "statement": "Forme : plante coupée à infuser en tisane, pour usage oral.",
      "severity": null,
      "population": null,
@@ -1339,7 +1339,7 @@
     },
     {
      "id": "passiflora_incarnata-add-11",
-     "type": "indication_basis",
+     "type": "information",
      "statement": "Cette indication repose exclusivement sur un usage traditionnel de longue date.",
      "severity": null,
      "population": null,
@@ -1352,7 +1352,7 @@
     },
     {
      "id": "passiflora_incarnata-add-12",
-     "type": "excipient",
+     "type": "information",
      "statement": "Les extraits liquides contenant de l'éthanol doivent porter un étiquetage approprié concernant l'éthanol.",
      "severity": null,
      "population": null,
@@ -1581,7 +1581,7 @@
     },
     {
      "id": "melissa_officinalis-add-07",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu ; en cas d'effet indésirable, consulter un médecin ou un professionnel de santé.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -1905,7 +1905,7 @@
     },
     {
      "id": "crataegus_spp-add-09",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Effets indésirables : aucun connu dans la monographie ; en cas de réaction, consulter un médecin ou un professionnel de santé.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -2723,7 +2723,7 @@
     },
     {
      "id": "ginkgo_biloba-add-08",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Des réactions d'hypersensibilité (choc allergique) peuvent survenir ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -2738,7 +2738,7 @@
     },
     {
      "id": "ginkgo_biloba-add-09",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Des saignements de certains organes ont été rapportés (yeux, nez, cerveau, appareil digestif) ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -2753,7 +2753,7 @@
     },
     {
      "id": "ginkgo_biloba-add-10",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Effets indésirables très fréquents : maux de tête ; fréquents : vertiges.",
      "severity": null,
      "population": null,
@@ -2766,7 +2766,7 @@
     },
     {
      "id": "ginkgo_biloba-add-11",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Effets indésirables fréquents au niveau digestif : diarrhée, douleurs abdominales, nausées, vomissements.",
      "severity": null,
      "population": null,
@@ -3051,7 +3051,7 @@
     },
     {
      "id": "silybum_marianum-add-03",
-     "type": "allergy",
+     "type": "adverse_effect",
      "statement": "Réactions allergiques possibles (dermatite, urticaire, éruption cutanée, prurit, anaphylaxie, asthme) ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -3868,7 +3868,7 @@
     },
     {
      "id": "filipendula_ulmaria-add-09",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu ; en cas de réaction indésirable, consulter un médecin ou un professionnel de santé.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -5312,7 +5312,7 @@
     },
     {
      "id": "thymus_vulgaris-add-09",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Des troubles gastriques peuvent survenir ; leur fréquence n'est pas connue.",
      "severity": null,
      "population": null,
@@ -5351,7 +5351,7 @@
     },
     {
      "id": "thymus_vulgaris-add-12",
-     "type": "traditional_use",
+     "type": "information",
      "statement": "L'indication repose uniquement sur un usage de longue date (usage traditionnel).",
      "severity": null,
      "population": null,
@@ -5593,7 +5593,7 @@
     },
     {
      "id": "lavandula_angustifolia-add-05",
-     "type": "adverse_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu. En cas d'effet indésirable, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -5861,7 +5861,7 @@
     },
     {
      "id": "tilia_cordata-add-06",
-     "type": "adverse_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu ; en cas d'effet indésirable, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -6142,7 +6142,7 @@
     },
     {
      "id": "harpagophytum_procumbens-add-01",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Effets indésirables digestifs (diarrhée, nausées, vomissements, douleurs abdominales) rapportés ; fréquence inconnue.",
      "severity": null,
      "population": null,
@@ -6155,7 +6155,7 @@
     },
     {
      "id": "harpagophytum_procumbens-add-02",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Réactions d'hypersensibilité (par ex. éruption cutanée, urticaire, œdème du visage) rapportées ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -6170,7 +6170,7 @@
     },
     {
      "id": "harpagophytum_procumbens-add-03",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Effets sur le système nerveux central (maux de tête, vertiges) rapportés ; fréquence inconnue.",
      "severity": null,
      "population": null,
@@ -6657,7 +6657,7 @@
     },
     {
      "id": "echinacea_purpurea-add-12",
-     "type": "preparation",
+     "type": "information",
      "statement": "Préparation de référence (usage bien établi) : jus exprimé avec un rapport drogue-extrait (DER) de 1,5 à 2,5:1, et jus séché correspondant.",
      "severity": null,
      "population": null,
@@ -7394,7 +7394,7 @@
     },
     {
      "id": "salvia_officinalis-add-08",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu n'est mentionné dans la monographie ; en cas d'effet indésirable, consulter un médecin ou un professionnel de santé.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -7663,7 +7663,7 @@
     },
     {
      "id": "calendula_officinalis-add-01",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Une sensibilisation cutanée a été rapportée ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -8027,7 +8027,7 @@
     },
     {
      "id": "taraxacum_officinale-add-01",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Des réactions allergiques peuvent survenir ; leur fréquence n'est pas connue.",
      "severity": "precaution",
      "population": null,
@@ -8120,7 +8120,7 @@
     },
     {
      "id": "taraxacum_officinale-add-08",
-     "type": "evidence",
+     "type": "information",
      "statement": "Les indications retenues reposent uniquement sur un usage de longue date (usage traditionnel), et non sur des essais cliniques décrits dans la monographie.",
      "severity": null,
      "population": null,
@@ -8133,7 +8133,7 @@
     },
     {
      "id": "taraxacum_officinale-add-09",
-     "type": "form",
+     "type": "information",
      "statement": "Forme : drogue coupée à utiliser en tisane (usage oral), ou préparations liquides pour usage oral.",
      "severity": null,
      "population": null,
@@ -8388,7 +8388,7 @@
     },
     {
      "id": "sambucus_nigra-add-06",
-     "type": "adverse_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu pour l'usage traditionnel (monographie EMA).",
      "severity": "aucune_rapportee",
      "population": null,
@@ -8727,7 +8727,7 @@
     },
     {
      "id": "plantago_lanceolata-add-09",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu. En cas d'effet indésirable, consulter un médecin ou un professionnel de santé.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -9377,7 +9377,7 @@
     },
     {
      "id": "equisetum_arvense-add-08",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Troubles gastro-intestinaux légers rapportés (usage traditionnel, indication 1) ; fréquence inconnue.",
      "severity": null,
      "population": null,
@@ -9390,7 +9390,7 @@
     },
     {
      "id": "equisetum_arvense-add-09",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Réactions allergiques (par ex. éruption cutanée, gonflement du visage) rapportées ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -9675,7 +9675,7 @@
     },
     {
      "id": "betula_pendula-add-02",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Effets indésirables rapportés : troubles gastro-intestinaux (nausées, vomissements, diarrhée) et réactions allergiques (démangeaisons, éruption, urticaire, rhinite allergique). Fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -9705,7 +9705,7 @@
     },
     {
      "id": "betula_pendula-add-04",
-     "type": "excipient",
+     "type": "information",
      "statement": "Pour les extraits contenant de l'éthanol, l'étiquetage approprié pour l'éthanol doit figurer sur l'étiquette du produit.",
      "severity": null,
      "population": null,
@@ -9718,7 +9718,7 @@
     },
     {
      "id": "betula_pendula-add-05",
-     "type": "indication_basis",
+     "type": "information",
      "statement": "L'indication repose exclusivement sur un usage ancien (usage traditionnel).",
      "severity": null,
      "population": null,
@@ -10050,7 +10050,7 @@
     },
     {
      "id": "arctostaphylos_uva_ursi-add-05",
-     "type": "evidence",
+     "type": "information",
      "statement": "Produit à usage traditionnel : l'indication repose exclusivement sur un usage de longue date.",
      "severity": "donnees_absentes",
      "population": null,
@@ -10483,7 +10483,7 @@
     },
     {
      "id": "pelargonium_sidoides-add-12",
-     "type": "evidence",
+     "type": "information",
      "statement": "Il s'agit d'un médicament à base de plante d'usage traditionnel, dont l'indication repose exclusivement sur un usage de longue date.",
      "severity": null,
      "population": null,
@@ -10990,7 +10990,7 @@
     },
     {
      "id": "glycyrrhiza_glabra-add-13",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "La monographie ne décrit pas d'effets indésirables précis ; en cas de réaction, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "donnees_absentes",
      "population": null,
@@ -11298,7 +11298,7 @@
     },
     {
      "id": "humulus_lupulus-add-09",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu n'est mentionné dans la monographie EMA (usage traditionnel). Cela ne vaut pas absence d'effet indésirable.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -11694,7 +11694,7 @@
     },
     {
      "id": "aesculus_hippocastanum-add-07",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Effets indésirables rapportés (usage bien établi et traditionnel par voie orale) : troubles gastro-intestinaux, maux de tête, vertiges, démangeaisons et réactions allergiques. Fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -11709,7 +11709,7 @@
     },
     {
      "id": "aesculus_hippocastanum-add-08",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Usage cutané (traditionnel) : réactions d'hypersensibilité de la peau (démangeaisons et érythème) rapportées. Fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -12610,7 +12610,7 @@
     },
     {
      "id": "althaea_officinalis-add-13",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu selon la monographie EMA. En cas de réaction indésirable, consulter un médecin ou un professionnel de santé. Ne vaut pas absence de risque.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -13291,7 +13291,7 @@
     },
     {
      "id": "eleutherococcus_senticosus-add-04",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Effets indésirables possibles : insomnie, irritabilité, tachycardie et maux de tête. Leur fréquence n'est pas connue.",
      "severity": null,
      "population": null,
@@ -13527,7 +13527,7 @@
     },
     {
      "id": "panax_ginseng-add-01",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Effets indésirables digestifs rapportés : inconfort gastrique, nausées, vomissements, diarrhée et constipation. Fréquence inconnue.",
      "severity": null,
      "population": null,
@@ -13540,7 +13540,7 @@
     },
     {
      "id": "panax_ginseng-add-02",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Réactions d'hypersensibilité rapportées (urticaire, démangeaisons). Fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -13594,7 +13594,7 @@
     },
     {
      "id": "panax_ginseng-add-06",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Insomnie rapportée. Fréquence inconnue.",
      "severity": null,
      "population": null,
@@ -14743,7 +14743,7 @@
     },
     {
      "id": "hamamelis_virginiana-add-03",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Si d'autres effets indésirables non mentionnés ci-dessus surviennent, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": null,
      "population": null,
@@ -15755,7 +15755,7 @@
     },
     {
      "id": "plantago_ovata-add-01",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Flatulences possibles, qui disparaissent en général au cours du traitement. Fréquence inconnue.",
      "severity": null,
      "population": null,
@@ -15768,7 +15768,7 @@
     },
     {
      "id": "plantago_ovata-add-02",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Réactions d'hypersensibilité possibles chez les personnes exposées : rhinite, conjonctivite, bronchospasme et, dans certains cas, anaphylaxie.",
      "severity": "precaution",
      "population": null,
@@ -15813,7 +15813,7 @@
     },
     {
      "id": "plantago_ovata-add-05",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Des symptômes cutanés (éruption, prurit) ont aussi été signalés.",
      "severity": "precaution",
      "population": null,
@@ -16133,7 +16133,7 @@
     },
     {
      "id": "primula_veris-add-01",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Des réactions allergiques peuvent survenir ; leur fréquence n'est pas connue.",
      "severity": "precaution",
      "population": null,
@@ -16161,7 +16161,7 @@
     },
     {
      "id": "primula_veris-add-03",
-     "type": "labelling",
+     "type": "information",
      "statement": "Pour les extraits contenant de l'éthanol, un étiquetage spécifique à l'éthanol doit figurer sur le produit.",
      "severity": null,
      "population": null,
@@ -16485,7 +16485,7 @@
     },
     {
      "id": "agrimonia_eupatoria-06",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu (usage traditionnel).",
      "severity": "aucune_rapportee",
      "population": null,
@@ -17475,7 +17475,7 @@
     },
     {
      "id": "origanum_majorana-12",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu dans la monographie EMA (usage traditionnel).",
      "severity": "aucune_rapportee",
      "population": null,
@@ -17488,7 +17488,7 @@
     },
     {
      "id": "origanum_majorana-13",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "En cas d'effets indésirables, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "precaution",
      "population": null,
@@ -18156,7 +18156,7 @@
     },
     {
      "id": "serenoa_repens-03",
-     "type": "population",
+     "type": "warning",
      "statement": "Pas d'indication pertinente chez la femme : usage non destiné aux femmes.",
      "severity": "precaution",
      "population": "femmes",
@@ -18245,7 +18245,7 @@
     },
     {
      "id": "serenoa_repens-09",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Usage bien établi, troubles gastro-intestinaux : douleurs abdominales (fréquent) ; nausées (peu fréquent).",
      "severity": "precaution",
      "population": null,
@@ -18260,7 +18260,7 @@
     },
     {
      "id": "serenoa_repens-10",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Usage bien établi, troubles hépatobiliaires : augmentation des transaminases ou des gamma-glutamyltransférases (peu fréquent).",
      "severity": "precaution",
      "population": null,
@@ -18275,7 +18275,7 @@
     },
     {
      "id": "serenoa_repens-11",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Usage bien établi, troubles cutanés : éruption cutanée (peu fréquent).",
      "severity": "precaution",
      "population": null,
@@ -18290,7 +18290,7 @@
     },
     {
      "id": "serenoa_repens-12",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Usage bien établi, troubles endocriniens : gynécomastie réversible (peu fréquent).",
      "severity": "precaution",
      "population": null,
@@ -18305,7 +18305,7 @@
     },
     {
      "id": "serenoa_repens-13",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Usage bien établi, troubles du système nerveux : céphalées (fréquent).",
      "severity": "precaution",
      "population": null,
@@ -18320,7 +18320,7 @@
     },
     {
      "id": "serenoa_repens-14",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Usage traditionnel, troubles gastro-intestinaux : nausées, vomissements, diarrhée, douleurs abdominales (surtout à jeun) (peu fréquent).",
      "severity": "precaution",
      "population": null,
@@ -18335,7 +18335,7 @@
     },
     {
      "id": "serenoa_repens-15",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Usage traditionnel : des réactions allergiques ou d'hypersensibilité peuvent survenir ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -18350,7 +18350,7 @@
     },
     {
      "id": "serenoa_repens-16",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Usage traditionnel : des céphalées peuvent survenir ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -18365,7 +18365,7 @@
     },
     {
      "id": "serenoa_repens-17",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Pour toute autre réaction indésirable non mentionnée ci-dessus, consulter un médecin ou un pharmacien.",
      "severity": "precaution",
      "population": null,
@@ -18763,7 +18763,7 @@
     },
     {
      "id": "vaccinium_macrocarpon-13",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Effets indésirables digestifs : nausées, diarrhée et dyspepsie ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -18778,7 +18778,7 @@
     },
     {
      "id": "vaccinium_macrocarpon-14",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Effets indésirables cutanés : urticaire et éruption cutanée ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -18793,7 +18793,7 @@
     },
     {
      "id": "vaccinium_macrocarpon-15",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "En cas d'autres effets indésirables non mentionnés ci-dessus, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "precaution",
      "population": null,
@@ -19147,7 +19147,7 @@
     },
     {
      "id": "actaea_racemosa-15",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Toxicité hépatique (y compris hépatite, ictère, perturbations des tests de la fonction hépatique) associée aux produits contenant du rhizome de cimicifuga. Fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -19162,7 +19162,7 @@
     },
     {
      "id": "actaea_racemosa-16",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Réactions cutanées allergiques (urticaire, démangeaisons, exanthème), œdème du visage et œdème périphérique ont été rapportés. Fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -19177,7 +19177,7 @@
     },
     {
      "id": "actaea_racemosa-17",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Symptômes gastro-intestinaux (troubles dyspeptiques, diarrhée) ont été rapportés. Fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -19740,7 +19740,7 @@
     },
     {
      "id": "capsicum_frutescens-19",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Cette réaction fait partie de l'action pharmacologique normale du produit et disparaît en général peu de temps après le retrait de l'emplâtre.",
      "severity": "precaution",
      "population": null,
@@ -19755,7 +19755,7 @@
     },
     {
      "id": "capsicum_frutescens-20",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Rarement (~1/10 000 à <1/1 000) : réactions d'hypersensibilité cutanée et allergiques (par ex. urticaire, cloques ou vésiculation au site d'application) peuvent survenir.",
      "severity": "precaution",
      "population": null,
@@ -19770,7 +19770,7 @@
     },
     {
      "id": "capsicum_frutescens-21",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "En cas de réaction d'hypersensibilité, arrêter le traitement immédiatement.",
      "severity": "precaution",
      "population": null,
@@ -19785,7 +19785,7 @@
     },
     {
      "id": "capsicum_frutescens-22",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Surtout pendant les premiers jours de traitement, une sensation de brûlure, de picotement ou de démangeaison peut survenir.",
      "severity": "precaution",
      "population": null,
@@ -19800,7 +19800,7 @@
     },
     {
      "id": "capsicum_frutescens-23",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Si, dans certains cas, les effets indésirables sont jugés excessifs, le traitement doit être arrêté.",
      "severity": "precaution",
      "population": null,
@@ -19841,7 +19841,7 @@
     },
     {
      "id": "capsicum_frutescens-add-02",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Pour les formes semi-solides, la fréquence des réactions d'hypersensibilité cutanée et allergiques (urticaire, cloques, vésiculation) est inconnue.",
      "severity": "donnees_absentes",
      "population": null,
@@ -20452,7 +20452,7 @@
     },
     {
      "id": "eucalyptus_globulus-21",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Réactions allergiques, y compris graves, dont les réactions allergiques systémiques (toutes utilisations).",
      "severity": "precaution",
      "population": null,
@@ -20467,7 +20467,7 @@
     },
     {
      "id": "eucalyptus_globulus-22",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Voie orale : réactions gastro-intestinales (pyrosis, douleurs abdominales, nausées, vomissements, diarrhée).",
      "severity": "precaution",
      "population": null,
@@ -20482,7 +20482,7 @@
     },
     {
      "id": "eucalyptus_globulus-23",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Voie cutanée : eczéma de contact.",
      "severity": "precaution",
      "population": null,
@@ -20497,7 +20497,7 @@
     },
     {
      "id": "eucalyptus_globulus-24",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "La fréquence de ces effets indésirables n'est pas connue.",
      "severity": "donnees_absentes",
      "population": null,
@@ -20510,7 +20510,7 @@
     },
     {
      "id": "eucalyptus_globulus-25",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "En cas d'autres effets indésirables non mentionnés ci-dessus, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "precaution",
      "population": null,
@@ -20842,7 +20842,7 @@
     },
     {
      "id": "oenothera_biennis-09",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Effets indésirables rapportés : effets gastro-intestinaux, dyspepsie, nausées, ramollissement des selles, élévation de la température, réactions d'hypersensibilité telles qu'exanthème, et céphalées.",
      "severity": "precaution",
      "population": null,
@@ -20857,7 +20857,7 @@
     },
     {
      "id": "oenothera_biennis-10",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Fréquence des effets indésirables inconnue.",
      "severity": "donnees_absentes",
      "population": null,
@@ -20924,7 +20924,7 @@
     },
     {
      "id": "oenothera_biennis-add-01",
-     "type": "composition",
+     "type": "information",
      "statement": "Huile grasse obtenue à partir des graines d'Oenothera biennis L. ou d'Oenothera lamarckiana L., par extraction et/ou expression.",
      "severity": null,
      "population": null,
@@ -22483,7 +22483,7 @@
     },
     {
      "id": "verbascum_densiflorum-09",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -22778,7 +22778,7 @@
     },
     {
      "id": "vitex_agnus_castus-pos-12",
-     "type": "duration",
+     "type": "posology",
      "statement": "Usage traditionnel : si les symptômes persistent après un usage continu de plus de trois mois, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": null,
      "population": null,
@@ -22791,7 +22791,7 @@
     },
     {
      "id": "vitex_agnus_castus-pos-13",
-     "type": "duration",
+     "type": "posology",
      "statement": "Usage bien établi : pour obtenir un effet optimal, un usage continu de plus de trois mois est recommandé.",
      "severity": null,
      "population": null,
@@ -22804,7 +22804,7 @@
     },
     {
      "id": "vitex_agnus_castus-pos-14",
-     "type": "duration",
+     "type": "posology",
      "statement": "Usage bien établi : si les symptômes persistent après un usage continu de plus de trois mois, consulter un médecin.",
      "severity": null,
      "population": null,
@@ -23010,7 +23010,7 @@
     },
     {
      "id": "vitex_agnus_castus-16",
-     "type": "side_effect",
+     "type": "adverse_effect",
      "statement": "Troubles du système immunitaire : réactions allergiques sévères avec gonflement du visage et dyspnée.",
      "severity": "precaution",
      "population": null,
@@ -23025,7 +23025,7 @@
     },
     {
      "id": "vitex_agnus_castus-17",
-     "type": "side_effect",
+     "type": "adverse_effect",
      "statement": "Effets indésirables signalés (fréquence inconnue) : difficultés à avaler, réactions cutanées allergiques (éruption, urticaire, acné), céphalées, vertiges, nausées, douleurs abdominales et troubles menstruels.",
      "severity": "precaution",
      "population": null,
@@ -23040,7 +23040,7 @@
     },
     {
      "id": "vitex_agnus_castus-18",
-     "type": "side_effect",
+     "type": "adverse_effect",
      "statement": "En cas d'autres effets indésirables non mentionnés ci-dessus, consulter un médecin ou un pharmacien.",
      "severity": "precaution",
      "population": null,
@@ -23568,7 +23568,7 @@
     },
     {
      "id": "artemisia_absinthium-12",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -24050,7 +24050,7 @@
     },
     {
      "id": "fumaria_officinalis-06",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -24063,7 +24063,7 @@
     },
     {
      "id": "fumaria_officinalis-07",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "En cas d'effets indésirables, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "precaution",
      "population": null,
@@ -24700,7 +24700,7 @@
     },
     {
      "id": "melaleuca_alternifolia-17",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Réactions cutanées indésirables signalées : douleur à type de cuisson, léger prurit, sensation de brûlure, irritation, démangeaisons, picotements, érythème, œdème (dermatite de contact) ou autres réactions allergiques ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -24715,7 +24715,7 @@
     },
     {
      "id": "melaleuca_alternifolia-18",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Réactions cutanées de type brûlure signalées ; fréquence rare (<1/1000).",
      "severity": "precaution",
      "population": null,
@@ -24730,7 +24730,7 @@
     },
     {
      "id": "melaleuca_alternifolia-19",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "En cas d'autres effets indésirables non mentionnés ci-dessus, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "precaution",
      "population": null,
@@ -25119,7 +25119,7 @@
     },
     {
      "id": "melilotus_officinalis-10",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Troubles gastro-intestinaux rapportés (voie orale) ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -25134,7 +25134,7 @@
     },
     {
      "id": "melilotus_officinalis-11",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Réactions allergiques rapportées (usage cutané) ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -25149,7 +25149,7 @@
     },
     {
      "id": "melilotus_officinalis-12",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Pour tout autre effet indésirable non mentionné ci-dessus, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "precaution",
      "population": null,
@@ -25519,7 +25519,7 @@
     },
     {
      "id": "peumus_boldus-11",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Réactions d'hypersensibilité (anaphylaxie) rapportées ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -25534,7 +25534,7 @@
     },
     {
      "id": "peumus_boldus-12",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Autres effets indésirables non mentionnés ci-dessus : consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "precaution",
      "population": null,
@@ -25562,7 +25562,7 @@
     },
     {
      "id": "peumus_boldus-14",
-     "type": "quality",
+     "type": "warning",
      "statement": "Les teneurs en ascaridole des préparations et des médicaments à base de plante doivent être déterminées.",
      "severity": "precaution",
      "population": null,
@@ -25616,7 +25616,7 @@
     },
     {
      "id": "peumus_boldus-add-03",
-     "type": "quality",
+     "type": "information",
      "statement": "Deux préparations sont visées : a) substance végétale broyée et b) extrait sec DER 5:1, solvant d'extraction eau.",
      "severity": null,
      "population": null,
@@ -25655,7 +25655,7 @@
     },
     {
      "id": "peumus_boldus-add-06",
-     "type": "quality",
+     "type": "information",
      "statement": "La forme pharmaceutique doit être décrite par le terme complet de la Pharmacopée européenne.",
      "severity": null,
      "population": null,
@@ -26078,7 +26078,7 @@
     },
     {
      "id": "rheum_palmatum-21",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Réactions d'hypersensibilité possibles (prurit, urticaire, exanthème localisé ou généralisé).",
      "severity": "precaution",
      "population": null,
@@ -26093,7 +26093,7 @@
     },
     {
      "id": "rheum_palmatum-22",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Peut provoquer des douleurs abdominales, des spasmes et des selles liquides, en particulier chez les patients atteints de côlon irritable.",
      "severity": "precaution",
      "population": null,
@@ -26108,7 +26108,7 @@
     },
     {
      "id": "rheum_palmatum-23",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Ces symptômes peuvent aussi survenir en cas de surdosage individuel ; dans ce cas, une réduction de la dose est nécessaire.",
      "severity": "precaution",
      "population": null,
@@ -26123,7 +26123,7 @@
     },
     {
      "id": "rheum_palmatum-24",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Un usage prolongé peut provoquer une pigmentation de la muqueuse intestinale (pseudomélanose du côlon), qui régresse en général à l'arrêt du traitement.",
      "severity": "precaution",
      "population": null,
@@ -26138,7 +26138,7 @@
     },
     {
      "id": "rheum_palmatum-25",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Un usage prolongé peut entraîner un déséquilibre hydro-électrolytique, ainsi qu'une albuminurie et une hématurie.",
      "severity": "precaution",
      "population": null,
@@ -26153,7 +26153,7 @@
     },
     {
      "id": "rheum_palmatum-26",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Coloration jaune ou brun-rouge des urines (dépendante du pH) par les métabolites, non cliniquement significative, pouvant survenir pendant le traitement.",
      "severity": "precaution",
      "population": null,
@@ -26168,7 +26168,7 @@
     },
     {
      "id": "rheum_palmatum-27",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Fréquence de ces effets indésirables : inconnue.",
      "severity": "donnees_absentes",
      "population": null,
@@ -26730,7 +26730,7 @@
     },
     {
      "id": "salix_purpurea-20",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Réactions allergiques (éruption cutanée, prurit, urticaire, asthme, exanthème) et symptômes gastro-intestinaux (nausées, vomissements, douleurs abdominales, diarrhée, dyspepsie, brûlures d'estomac) peuvent survenir.",
      "severity": "precaution",
      "population": null,
@@ -26745,7 +26745,7 @@
     },
     {
      "id": "salix_purpurea-21",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Fréquence inconnue.",
      "severity": "donnees_absentes",
      "population": null,
@@ -26758,7 +26758,7 @@
     },
     {
      "id": "salix_purpurea-22",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "En cas d'autres effets indésirables non mentionnés ci-dessus, consulter un médecin ou un pharmacien.",
      "severity": "precaution",
      "population": null,
@@ -27025,7 +27025,7 @@
     },
     {
      "id": "symphytum_officinale-12",
-     "type": "side_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu (usage traditionnel).",
      "severity": "aucune_rapportee",
      "population": null,
@@ -27531,7 +27531,7 @@
     },
     {
      "id": "cinnamomum_verum-12",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -28309,7 +28309,7 @@
     },
     {
      "id": "levisticum_officinale-09",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu (usage traditionnel).",
      "severity": "aucune_rapportee",
      "population": null,
@@ -28523,7 +28523,7 @@
     },
     {
      "id": "linum_usitatissimum-pos-07",
-     "type": "duration",
+     "type": "posology",
      "statement": "Usage bien établi : si la constipation ne cède pas en 3 jours, consulter un médecin ou un pharmacien.",
      "severity": null,
      "population": null,
@@ -28536,7 +28536,7 @@
     },
     {
      "id": "linum_usitatissimum-pos-08",
-     "type": "duration",
+     "type": "posology",
      "statement": "Usage traditionnel : si les symptômes persistent plus d'une semaine pendant l'utilisation, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": null,
      "population": null,
@@ -28836,7 +28836,7 @@
     },
     {
      "id": "linum_usitatissimum-19",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Météorisme (ballonnements gazeux), fréquent avec l'utilisation du produit.",
      "severity": "moderee",
      "population": null,
@@ -28851,7 +28851,7 @@
     },
     {
      "id": "linum_usitatissimum-20",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Réactions d'hypersensibilité, y compris de type anaphylactoïde, pouvant survenir très rarement.",
      "severity": "precaution",
      "population": null,
@@ -28866,7 +28866,7 @@
     },
     {
      "id": "linum_usitatissimum-21",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Pour tout autre effet indésirable non mentionné, consulter un médecin ou un pharmacien.",
      "severity": "precaution",
      "population": null,
@@ -29469,7 +29469,7 @@
     },
     {
      "id": "marrubium_vulgare-15",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -29827,7 +29827,7 @@
     },
     {
      "id": "ononis_spinosa-11",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Effets indésirables : aucun effet indésirable connu.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -30237,7 +30237,7 @@
     },
     {
      "id": "orthosiphon_aristatus-10",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu dans la monographie.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -30250,7 +30250,7 @@
     },
     {
      "id": "orthosiphon_aristatus-11",
-     "type": "adverse",
+     "type": "adverse_effect",
      "statement": "En cas d'effets indésirables, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "precaution",
      "population": null,
@@ -31060,7 +31060,7 @@
     },
     {
      "id": "potentilla_erecta-11",
-     "type": "undesirable",
+     "type": "adverse_effect",
      "statement": "Troubles gastro-intestinaux légers, tels que des nausées, peuvent survenir (indication 1) ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -31075,7 +31075,7 @@
     },
     {
      "id": "potentilla_erecta-12",
-     "type": "undesirable",
+     "type": "adverse_effect",
      "statement": "Des vomissements peuvent survenir (indication 1) ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -31090,7 +31090,7 @@
     },
     {
      "id": "potentilla_erecta-13",
-     "type": "undesirable",
+     "type": "adverse_effect",
      "statement": "Si d'autres effets indésirables non mentionnés ci-dessus surviennent, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "precaution",
      "population": null,
@@ -31105,7 +31105,7 @@
     },
     {
      "id": "potentilla_erecta-14",
-     "type": "undesirable",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu (indication 2, muqueuse buccale).",
      "severity": "aucune_rapportee",
      "population": null,
@@ -31460,7 +31460,7 @@
     },
     {
      "id": "solidago_virgaurea-09",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Des réactions d'hypersensibilité ou des troubles gastro-intestinaux peuvent survenir ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -32560,7 +32560,7 @@
     },
     {
      "id": "camellia_sinensis-15",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -32822,7 +32822,7 @@
     },
     {
      "id": "rosa_damascena-05",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu, selon la monographie.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -33292,7 +33292,7 @@
     },
     {
      "id": "rubus_idaeus-09",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -34028,7 +34028,7 @@
     },
     {
      "id": "tanacetum_parthenium-07",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Des troubles gastro-intestinaux ont été rapportés ; leur fréquence n'est pas connue.",
      "severity": "precaution",
      "population": null,
@@ -34712,7 +34712,7 @@
     },
     {
      "id": "trigonella_foenum_graecum-18",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Effets indésirables digestifs (flatulences, diarrhée) et du système nerveux (vertiges) pouvant survenir ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -34727,7 +34727,7 @@
     },
     {
      "id": "trigonella_foenum_graecum-19",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Réactions allergiques rapportées après application locale (angio-œdème du visage, sifflements respiratoires) ou ingestion (asthme, rhinite allergique) ; fréquence inconnue.",
      "severity": "precaution",
      "population": null,
@@ -34742,7 +34742,7 @@
     },
     {
      "id": "trigonella_foenum_graecum-20",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "En cas d'autres effets indésirables non mentionnés ci-dessus, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "precaution",
      "population": null,
@@ -35338,7 +35338,7 @@
     },
     {
      "id": "capsella_bursa_pastoris-09",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu. En cas de réactions indésirables, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -35721,7 +35721,7 @@
     },
     {
      "id": "centaurium_erythraea-10",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu. En cas de réactions indésirables, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -36161,7 +36161,7 @@
     },
     {
      "id": "cola_nitida-15",
-     "type": "adverse_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -36972,7 +36972,7 @@
     },
     {
      "id": "juglans_regia-11",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -37273,7 +37273,7 @@
     },
     {
      "id": "olea_europaea-06",
-     "type": "undesirable",
+     "type": "adverse_effect",
      "statement": "En cas d'effets indésirables, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "precaution",
      "population": null,
@@ -37288,7 +37288,7 @@
     },
     {
      "id": "olea_europaea-07",
-     "type": "undesirable",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -37747,7 +37747,7 @@
     },
     {
      "id": "polygonum_aviculare-13",
-     "type": "undesirable_effects",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -37959,7 +37959,7 @@
     },
     {
      "id": "prunus_africana-08",
-     "type": "undesirable",
+     "type": "adverse_effect",
      "statement": "Rarement : troubles digestifs (nausées, constipation ou diarrhée).",
      "severity": "precaution",
      "population": null,
@@ -38659,7 +38659,7 @@
     },
     {
      "id": "ruscus_aculeatus-10",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "Aucun effet indésirable connu.",
      "severity": "aucune_rapportee",
      "population": null,
@@ -38672,7 +38672,7 @@
     },
     {
      "id": "ruscus_aculeatus-11",
-     "type": "undesirable_effect",
+     "type": "adverse_effect",
      "statement": "En cas d'effets indésirables, consulter un médecin ou un professionnel de santé qualifié.",
      "severity": "precaution",
      "population": null,

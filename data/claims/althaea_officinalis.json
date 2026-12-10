@@ -455,7 +455,7 @@
   {
     "id": "althaea_officinalis-add-13",
     "plant": "althaea_officinalis",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu selon la monographie EMA. En cas de réaction indésirable, consulter un médecin ou un professionnel de santé. Ne vaut pas absence de risque.",
     "severity": "aucune_rapportee",
     "population": null,

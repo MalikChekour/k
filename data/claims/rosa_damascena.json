@@ -226,7 +226,7 @@
   {
     "id": "rosa_damascena-05",
     "plant": "rosa_damascena",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu, selon la monographie.",
     "severity": "aucune_rapportee",
     "population": null,

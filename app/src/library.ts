@@ -18,22 +18,27 @@ export const RUBRICS: { id: Rubric; fr: string }[] = [
   { id: 'savoir', fr: 'En savoir plus' },
 ];
 
+/** Liste fermée des types d'affirmation acceptés (alignée sur tools/build_bundle.py). */
+export const CLAIM_TYPES = [
+  'indication', 'posology', 'contraindication', 'warning', 'age',
+  'interaction', 'pregnancy', 'lactation', 'fertility', 'driving',
+  'adverse_effect', 'overdose', 'pharmacodynamics', 'pharmacokinetics',
+  'preclinical', 'information',
+] as const;
+export type ClaimType = (typeof CLAIM_TYPES)[number];
+
 /** Type d'affirmation -> rubrique de la fiche. Un type inconnu tombe dans « Précautions » (jamais masqué). */
 export function rubricOf(type: string): Rubric {
   switch (type) {
-    case 'indication':
-    case 'indication_basis':
-    case 'traditional_use': return 'indication';
-    case 'posology':
-    case 'preparation': return 'posologie';
+    case 'indication': return 'indication';
+    case 'posology': return 'posologie';
     case 'interaction': return 'interactions';
     case 'pregnancy':
     case 'lactation': return 'grossesse';
-    case 'pharmacology':
     case 'pharmacodynamics':
     case 'pharmacokinetics':
     case 'preclinical':
-    case 'quality': return 'savoir';
+    case 'information': return 'savoir';
     default: return 'precautions';
   }
 }

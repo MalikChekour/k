@@ -404,7 +404,7 @@
   {
     "id": "cinnamomum_verum-12",
     "plant": "cinnamomum_verum",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu.",
     "severity": "aucune_rapportee",
     "population": null,

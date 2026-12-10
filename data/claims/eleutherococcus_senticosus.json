@@ -267,7 +267,7 @@
   {
     "id": "eleutherococcus_senticosus-add-04",
     "plant": "eleutherococcus_senticosus",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Effets indésirables possibles : insomnie, irritabilité, tachycardie et maux de tête. Leur fréquence n'est pas connue.",
     "severity": null,
     "population": null,

@@ -705,7 +705,7 @@
   {
     "id": "eucalyptus_globulus-21",
     "plant": "eucalyptus_globulus",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Réactions allergiques, y compris graves, dont les réactions allergiques systémiques (toutes utilisations).",
     "severity": "precaution",
     "population": null,
@@ -725,7 +725,7 @@
   {
     "id": "eucalyptus_globulus-22",
     "plant": "eucalyptus_globulus",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Voie orale : réactions gastro-intestinales (pyrosis, douleurs abdominales, nausées, vomissements, diarrhée).",
     "severity": "precaution",
     "population": null,
@@ -745,7 +745,7 @@
   {
     "id": "eucalyptus_globulus-23",
     "plant": "eucalyptus_globulus",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Voie cutanée : eczéma de contact.",
     "severity": "precaution",
     "population": null,
@@ -765,7 +765,7 @@
   {
     "id": "eucalyptus_globulus-24",
     "plant": "eucalyptus_globulus",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "La fréquence de ces effets indésirables n'est pas connue.",
     "severity": "donnees_absentes",
     "population": null,
@@ -783,7 +783,7 @@
   {
     "id": "eucalyptus_globulus-25",
     "plant": "eucalyptus_globulus",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "En cas d'autres effets indésirables non mentionnés ci-dessus, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": "precaution",
     "population": null,

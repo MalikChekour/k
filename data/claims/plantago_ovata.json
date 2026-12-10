@@ -559,7 +559,7 @@
   {
     "id": "plantago_ovata-add-01",
     "plant": "plantago_ovata",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Flatulences possibles, qui disparaissent en général au cours du traitement. Fréquence inconnue.",
     "severity": null,
     "population": null,
@@ -577,7 +577,7 @@
   {
     "id": "plantago_ovata-add-02",
     "plant": "plantago_ovata",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Réactions d'hypersensibilité possibles chez les personnes exposées : rhinite, conjonctivite, bronchospasme et, dans certains cas, anaphylaxie.",
     "severity": "precaution",
     "population": null,
@@ -637,7 +637,7 @@
   {
     "id": "plantago_ovata-add-05",
     "plant": "plantago_ovata",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Des symptômes cutanés (éruption, prurit) ont aussi été signalés.",
     "severity": "precaution",
     "population": null,

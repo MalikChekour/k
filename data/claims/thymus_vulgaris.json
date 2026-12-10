@@ -345,7 +345,7 @@
   {
     "id": "thymus_vulgaris-add-09",
     "plant": "thymus_vulgaris",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Des troubles gastriques peuvent survenir ; leur fréquence n'est pas connue.",
     "severity": null,
     "population": null,
@@ -399,7 +399,7 @@
   {
     "id": "thymus_vulgaris-add-12",
     "plant": "thymus_vulgaris",
-    "type": "traditional_use",
+    "type": "information",
     "statement": "L'indication repose uniquement sur un usage de longue date (usage traditionnel).",
     "severity": null,
     "population": null,

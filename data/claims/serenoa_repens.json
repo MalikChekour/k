@@ -258,7 +258,7 @@
   {
     "id": "serenoa_repens-03",
     "plant": "serenoa_repens",
-    "type": "population",
+    "type": "warning",
     "statement": "Pas d'indication pertinente chez la femme : usage non destiné aux femmes.",
     "severity": "precaution",
     "population": "femmes",
@@ -377,7 +377,7 @@
   {
     "id": "serenoa_repens-09",
     "plant": "serenoa_repens",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Usage bien établi, troubles gastro-intestinaux : douleurs abdominales (fréquent) ; nausées (peu fréquent).",
     "severity": "precaution",
     "population": null,
@@ -397,7 +397,7 @@
   {
     "id": "serenoa_repens-10",
     "plant": "serenoa_repens",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Usage bien établi, troubles hépatobiliaires : augmentation des transaminases ou des gamma-glutamyltransférases (peu fréquent).",
     "severity": "precaution",
     "population": null,
@@ -417,7 +417,7 @@
   {
     "id": "serenoa_repens-11",
     "plant": "serenoa_repens",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Usage bien établi, troubles cutanés : éruption cutanée (peu fréquent).",
     "severity": "precaution",
     "population": null,
@@ -437,7 +437,7 @@
   {
     "id": "serenoa_repens-12",
     "plant": "serenoa_repens",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Usage bien établi, troubles endocriniens : gynécomastie réversible (peu fréquent).",
     "severity": "precaution",
     "population": null,
@@ -457,7 +457,7 @@
   {
     "id": "serenoa_repens-13",
     "plant": "serenoa_repens",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Usage bien établi, troubles du système nerveux : céphalées (fréquent).",
     "severity": "precaution",
     "population": null,
@@ -477,7 +477,7 @@
   {
     "id": "serenoa_repens-14",
     "plant": "serenoa_repens",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Usage traditionnel, troubles gastro-intestinaux : nausées, vomissements, diarrhée, douleurs abdominales (surtout à jeun) (peu fréquent).",
     "severity": "precaution",
     "population": null,
@@ -497,7 +497,7 @@
   {
     "id": "serenoa_repens-15",
     "plant": "serenoa_repens",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Usage traditionnel : des réactions allergiques ou d'hypersensibilité peuvent survenir ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -517,7 +517,7 @@
   {
     "id": "serenoa_repens-16",
     "plant": "serenoa_repens",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Usage traditionnel : des céphalées peuvent survenir ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -537,7 +537,7 @@
   {
     "id": "serenoa_repens-17",
     "plant": "serenoa_repens",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Pour toute autre réaction indésirable non mentionnée ci-dessus, consulter un médecin ou un pharmacien.",
     "severity": "precaution",
     "population": null,

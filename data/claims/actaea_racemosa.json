@@ -406,7 +406,7 @@
   {
     "id": "actaea_racemosa-15",
     "plant": "actaea_racemosa",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Toxicité hépatique (y compris hépatite, ictère, perturbations des tests de la fonction hépatique) associée aux produits contenant du rhizome de cimicifuga. Fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -426,7 +426,7 @@
   {
     "id": "actaea_racemosa-16",
     "plant": "actaea_racemosa",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Réactions cutanées allergiques (urticaire, démangeaisons, exanthème), œdème du visage et œdème périphérique ont été rapportés. Fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -446,7 +446,7 @@
   {
     "id": "actaea_racemosa-17",
     "plant": "actaea_racemosa",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Symptômes gastro-intestinaux (troubles dyspeptiques, diarrhée) ont été rapportés. Fréquence inconnue.",
     "severity": "precaution",
     "population": null,

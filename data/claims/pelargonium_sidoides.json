@@ -459,7 +459,7 @@
   {
     "id": "pelargonium_sidoides-add-12",
     "plant": "pelargonium_sidoides",
-    "type": "evidence",
+    "type": "information",
     "statement": "Il s'agit d'un médicament à base de plante d'usage traditionnel, dont l'indication repose exclusivement sur un usage de longue date.",
     "severity": null,
     "population": null,

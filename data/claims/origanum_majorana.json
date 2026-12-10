@@ -345,7 +345,7 @@
   {
     "id": "origanum_majorana-12",
     "plant": "origanum_majorana",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu dans la monographie EMA (usage traditionnel).",
     "severity": "aucune_rapportee",
     "population": null,
@@ -363,7 +363,7 @@
   {
     "id": "origanum_majorana-13",
     "plant": "origanum_majorana",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "En cas d'effets indésirables, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": "precaution",
     "population": null,

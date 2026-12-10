@@ -288,7 +288,7 @@
   {
     "id": "taraxacum_officinale-add-01",
     "plant": "taraxacum_officinale",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Des réactions allergiques peuvent survenir ; leur fréquence n'est pas connue.",
     "severity": "precaution",
     "population": null,
@@ -416,7 +416,7 @@
   {
     "id": "taraxacum_officinale-add-08",
     "plant": "taraxacum_officinale",
-    "type": "evidence",
+    "type": "information",
     "statement": "Les indications retenues reposent uniquement sur un usage de longue date (usage traditionnel), et non sur des essais cliniques décrits dans la monographie.",
     "severity": null,
     "population": null,
@@ -434,7 +434,7 @@
   {
     "id": "taraxacum_officinale-add-09",
     "plant": "taraxacum_officinale",
-    "type": "form",
+    "type": "information",
     "statement": "Forme : drogue coupée à utiliser en tisane (usage oral), ou préparations liquides pour usage oral.",
     "severity": null,
     "population": null,

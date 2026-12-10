@@ -664,7 +664,7 @@
   {
     "id": "trigonella_foenum_graecum-18",
     "plant": "trigonella_foenum_graecum",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Effets indésirables digestifs (flatulences, diarrhée) et du système nerveux (vertiges) pouvant survenir ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -684,7 +684,7 @@
   {
     "id": "trigonella_foenum_graecum-19",
     "plant": "trigonella_foenum_graecum",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Réactions allergiques rapportées après application locale (angio-œdème du visage, sifflements respiratoires) ou ingestion (asthme, rhinite allergique) ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -704,7 +704,7 @@
   {
     "id": "trigonella_foenum_graecum-20",
     "plant": "trigonella_foenum_graecum",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "En cas d'autres effets indésirables non mentionnés ci-dessus, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": "precaution",
     "population": null,

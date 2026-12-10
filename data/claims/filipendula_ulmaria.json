@@ -321,7 +321,7 @@
   {
     "id": "filipendula_ulmaria-add-09",
     "plant": "filipendula_ulmaria",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu ; en cas de réaction indésirable, consulter un médecin ou un professionnel de santé.",
     "severity": "aucune_rapportee",
     "population": null,

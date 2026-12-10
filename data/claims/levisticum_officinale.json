@@ -269,7 +269,7 @@
   {
     "id": "levisticum_officinale-09",
     "plant": "levisticum_officinale",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu (usage traditionnel).",
     "severity": "aucune_rapportee",
     "population": null,

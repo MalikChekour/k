@@ -549,7 +549,7 @@
   {
     "id": "marrubium_vulgare-15",
     "plant": "marrubium_vulgare",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu.",
     "severity": "aucune_rapportee",
     "population": null,

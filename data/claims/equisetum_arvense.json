@@ -417,7 +417,7 @@
   {
     "id": "equisetum_arvense-add-08",
     "plant": "equisetum_arvense",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Troubles gastro-intestinaux légers rapportés (usage traditionnel, indication 1) ; fréquence inconnue.",
     "severity": null,
     "population": null,
@@ -435,7 +435,7 @@
   {
     "id": "equisetum_arvense-add-09",
     "plant": "equisetum_arvense",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Réactions allergiques (par ex. éruption cutanée, gonflement du visage) rapportées ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,

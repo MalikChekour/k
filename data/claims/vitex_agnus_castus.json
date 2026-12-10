@@ -278,7 +278,7 @@
   {
     "id": "vitex_agnus_castus-pos-12",
     "plant": "vitex_agnus_castus",
-    "type": "duration",
+    "type": "posology",
     "statement": "Usage traditionnel : si les symptômes persistent après un usage continu de plus de trois mois, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": null,
     "population": null,
@@ -296,7 +296,7 @@
   {
     "id": "vitex_agnus_castus-pos-13",
     "plant": "vitex_agnus_castus",
-    "type": "duration",
+    "type": "posology",
     "statement": "Usage bien établi : pour obtenir un effet optimal, un usage continu de plus de trois mois est recommandé.",
     "severity": null,
     "population": null,
@@ -314,7 +314,7 @@
   {
     "id": "vitex_agnus_castus-pos-14",
     "plant": "vitex_agnus_castus",
-    "type": "duration",
+    "type": "posology",
     "statement": "Usage bien établi : si les symptômes persistent après un usage continu de plus de trois mois, consulter un médecin.",
     "severity": null,
     "population": null,
@@ -590,7 +590,7 @@
   {
     "id": "vitex_agnus_castus-16",
     "plant": "vitex_agnus_castus",
-    "type": "side_effect",
+    "type": "adverse_effect",
     "statement": "Troubles du système immunitaire : réactions allergiques sévères avec gonflement du visage et dyspnée.",
     "severity": "precaution",
     "population": null,
@@ -610,7 +610,7 @@
   {
     "id": "vitex_agnus_castus-17",
     "plant": "vitex_agnus_castus",
-    "type": "side_effect",
+    "type": "adverse_effect",
     "statement": "Effets indésirables signalés (fréquence inconnue) : difficultés à avaler, réactions cutanées allergiques (éruption, urticaire, acné), céphalées, vertiges, nausées, douleurs abdominales et troubles menstruels.",
     "severity": "precaution",
     "population": null,
@@ -630,7 +630,7 @@
   {
     "id": "vitex_agnus_castus-18",
     "plant": "vitex_agnus_castus",
-    "type": "side_effect",
+    "type": "adverse_effect",
     "statement": "En cas d'autres effets indésirables non mentionnés ci-dessus, consulter un médecin ou un pharmacien.",
     "severity": "precaution",
     "population": null,

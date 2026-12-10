@@ -452,7 +452,7 @@
   {
     "id": "salvia_officinalis-add-08",
     "plant": "salvia_officinalis",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu n'est mentionné dans la monographie ; en cas d'effet indésirable, consulter un médecin ou un professionnel de santé.",
     "severity": "aucune_rapportee",
     "population": null,

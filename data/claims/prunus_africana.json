@@ -213,7 +213,7 @@
   {
     "id": "prunus_africana-08",
     "plant": "prunus_africana",
-    "type": "undesirable",
+    "type": "adverse_effect",
     "statement": "Rarement : troubles digestifs (nausées, constipation ou diarrhée).",
     "severity": "precaution",
     "population": null,

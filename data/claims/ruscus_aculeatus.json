@@ -343,7 +343,7 @@
   {
     "id": "ruscus_aculeatus-10",
     "plant": "ruscus_aculeatus",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu.",
     "severity": "aucune_rapportee",
     "population": null,
@@ -361,7 +361,7 @@
   {
     "id": "ruscus_aculeatus-11",
     "plant": "ruscus_aculeatus",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "En cas d'effets indésirables, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": "precaution",
     "population": null,

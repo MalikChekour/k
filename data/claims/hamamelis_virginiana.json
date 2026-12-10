@@ -435,7 +435,7 @@
   {
     "id": "hamamelis_virginiana-add-03",
     "plant": "hamamelis_virginiana",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Si d'autres effets indésirables non mentionnés ci-dessus surviennent, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": null,
     "population": null,

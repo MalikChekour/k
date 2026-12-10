@@ -578,7 +578,7 @@
   {
     "id": "capsicum_frutescens-19",
     "plant": "capsicum_frutescens",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Cette réaction fait partie de l'action pharmacologique normale du produit et disparaît en général peu de temps après le retrait de l'emplâtre.",
     "severity": "precaution",
     "population": null,
@@ -598,7 +598,7 @@
   {
     "id": "capsicum_frutescens-20",
     "plant": "capsicum_frutescens",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Rarement (~1/10 000 à <1/1 000) : réactions d'hypersensibilité cutanée et allergiques (par ex. urticaire, cloques ou vésiculation au site d'application) peuvent survenir.",
     "severity": "precaution",
     "population": null,
@@ -618,7 +618,7 @@
   {
     "id": "capsicum_frutescens-21",
     "plant": "capsicum_frutescens",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "En cas de réaction d'hypersensibilité, arrêter le traitement immédiatement.",
     "severity": "precaution",
     "population": null,
@@ -638,7 +638,7 @@
   {
     "id": "capsicum_frutescens-22",
     "plant": "capsicum_frutescens",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Surtout pendant les premiers jours de traitement, une sensation de brûlure, de picotement ou de démangeaison peut survenir.",
     "severity": "precaution",
     "population": null,
@@ -658,7 +658,7 @@
   {
     "id": "capsicum_frutescens-23",
     "plant": "capsicum_frutescens",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Si, dans certains cas, les effets indésirables sont jugés excessifs, le traitement doit être arrêté.",
     "severity": "precaution",
     "population": null,
@@ -714,7 +714,7 @@
   {
     "id": "capsicum_frutescens-add-02",
     "plant": "capsicum_frutescens",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Pour les formes semi-solides, la fréquence des réactions d'hypersensibilité cutanée et allergiques (urticaire, cloques, vésiculation) est inconnue.",
     "severity": "donnees_absentes",
     "population": null,

@@ -267,7 +267,7 @@
   {
     "id": "capsella_bursa_pastoris-09",
     "plant": "capsella_bursa_pastoris",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu. En cas de réactions indésirables, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": "aucune_rapportee",
     "population": null,

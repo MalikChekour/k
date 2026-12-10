@@ -493,7 +493,7 @@
   {
     "id": "polygonum_aviculare-13",
     "plant": "polygonum_aviculare",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu.",
     "severity": "aucune_rapportee",
     "population": null,

@@ -175,7 +175,7 @@
   {
     "id": "passiflora_incarnata-add-02",
     "plant": "passiflora_incarnata",
-    "type": "adverse_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu n'est mentionné ; en cas de réaction indésirable, consulter un médecin ou un professionnel de santé.",
     "severity": "aucune_rapportee",
     "population": null,
@@ -319,7 +319,7 @@
   {
     "id": "passiflora_incarnata-add-10",
     "plant": "passiflora_incarnata",
-    "type": "preparation",
+    "type": "information",
     "statement": "Forme : plante coupée à infuser en tisane, pour usage oral.",
     "severity": null,
     "population": null,
@@ -337,7 +337,7 @@
   {
     "id": "passiflora_incarnata-add-11",
     "plant": "passiflora_incarnata",
-    "type": "indication_basis",
+    "type": "information",
     "statement": "Cette indication repose exclusivement sur un usage traditionnel de longue date.",
     "severity": null,
     "population": null,
@@ -355,7 +355,7 @@
   {
     "id": "passiflora_incarnata-add-12",
     "plant": "passiflora_incarnata",
-    "type": "excipient",
+    "type": "information",
     "statement": "Les extraits liquides contenant de l'éthanol doivent porter un étiquetage approprié concernant l'éthanol.",
     "severity": null,
     "population": null,

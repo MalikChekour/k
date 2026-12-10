@@ -285,7 +285,7 @@
   {
     "id": "betula_pendula-add-02",
     "plant": "betula_pendula",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Effets indésirables rapportés : troubles gastro-intestinaux (nausées, vomissements, diarrhée) et réactions allergiques (démangeaisons, éruption, urticaire, rhinite allergique). Fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -325,7 +325,7 @@
   {
     "id": "betula_pendula-add-04",
     "plant": "betula_pendula",
-    "type": "excipient",
+    "type": "information",
     "statement": "Pour les extraits contenant de l'éthanol, l'étiquetage approprié pour l'éthanol doit figurer sur l'étiquette du produit.",
     "severity": null,
     "population": null,
@@ -343,7 +343,7 @@
   {
     "id": "betula_pendula-add-05",
     "plant": "betula_pendula",
-    "type": "indication_basis",
+    "type": "information",
     "statement": "L'indication repose exclusivement sur un usage ancien (usage traditionnel).",
     "severity": null,
     "population": null,

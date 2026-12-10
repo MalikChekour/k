@@ -323,7 +323,7 @@
   {
     "id": "crataegus_spp-add-09",
     "plant": "crataegus_spp",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Effets indésirables : aucun connu dans la monographie ; en cas de réaction, consulter un médecin ou un professionnel de santé.",
     "severity": "aucune_rapportee",
     "population": null,

@@ -681,7 +681,7 @@
   {
     "id": "melaleuca_alternifolia-17",
     "plant": "melaleuca_alternifolia",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Réactions cutanées indésirables signalées : douleur à type de cuisson, léger prurit, sensation de brûlure, irritation, démangeaisons, picotements, érythème, œdème (dermatite de contact) ou autres réactions allergiques ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -701,7 +701,7 @@
   {
     "id": "melaleuca_alternifolia-18",
     "plant": "melaleuca_alternifolia",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Réactions cutanées de type brûlure signalées ; fréquence rare (<1/1000).",
     "severity": "precaution",
     "population": null,
@@ -721,7 +721,7 @@
   {
     "id": "melaleuca_alternifolia-19",
     "plant": "melaleuca_alternifolia",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "En cas d'autres effets indésirables non mentionnés ci-dessus, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": "precaution",
     "population": null,

@@ -538,7 +538,7 @@
   {
     "id": "rheum_palmatum-21",
     "plant": "rheum_palmatum",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Réactions d'hypersensibilité possibles (prurit, urticaire, exanthème localisé ou généralisé).",
     "severity": "precaution",
     "population": null,
@@ -558,7 +558,7 @@
   {
     "id": "rheum_palmatum-22",
     "plant": "rheum_palmatum",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Peut provoquer des douleurs abdominales, des spasmes et des selles liquides, en particulier chez les patients atteints de côlon irritable.",
     "severity": "precaution",
     "population": null,
@@ -578,7 +578,7 @@
   {
     "id": "rheum_palmatum-23",
     "plant": "rheum_palmatum",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Ces symptômes peuvent aussi survenir en cas de surdosage individuel ; dans ce cas, une réduction de la dose est nécessaire.",
     "severity": "precaution",
     "population": null,
@@ -598,7 +598,7 @@
   {
     "id": "rheum_palmatum-24",
     "plant": "rheum_palmatum",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Un usage prolongé peut provoquer une pigmentation de la muqueuse intestinale (pseudomélanose du côlon), qui régresse en général à l'arrêt du traitement.",
     "severity": "precaution",
     "population": null,
@@ -618,7 +618,7 @@
   {
     "id": "rheum_palmatum-25",
     "plant": "rheum_palmatum",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Un usage prolongé peut entraîner un déséquilibre hydro-électrolytique, ainsi qu'une albuminurie et une hématurie.",
     "severity": "precaution",
     "population": null,
@@ -638,7 +638,7 @@
   {
     "id": "rheum_palmatum-26",
     "plant": "rheum_palmatum",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Coloration jaune ou brun-rouge des urines (dépendante du pH) par les métabolites, non cliniquement significative, pouvant survenir pendant le traitement.",
     "severity": "precaution",
     "population": null,
@@ -658,7 +658,7 @@
   {
     "id": "rheum_palmatum-27",
     "plant": "rheum_palmatum",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Fréquence de ces effets indésirables : inconnue.",
     "severity": "donnees_absentes",
     "population": null,

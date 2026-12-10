@@ -374,7 +374,7 @@
   {
     "id": "humulus_lupulus-add-09",
     "plant": "humulus_lupulus",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu n'est mentionné dans la monographie EMA (usage traditionnel). Cela ne vaut pas absence d'effet indésirable.",
     "severity": "aucune_rapportee",
     "population": null,

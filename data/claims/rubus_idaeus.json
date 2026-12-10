@@ -395,7 +395,7 @@
   {
     "id": "rubus_idaeus-09",
     "plant": "rubus_idaeus",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu.",
     "severity": "aucune_rapportee",
     "population": null,

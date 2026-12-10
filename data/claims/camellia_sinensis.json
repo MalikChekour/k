@@ -413,7 +413,7 @@
   {
     "id": "camellia_sinensis-15",
     "plant": "camellia_sinensis",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu.",
     "severity": "aucune_rapportee",
     "population": null,

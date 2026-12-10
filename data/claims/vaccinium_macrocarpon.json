@@ -417,7 +417,7 @@
   {
     "id": "vaccinium_macrocarpon-13",
     "plant": "vaccinium_macrocarpon",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Effets indésirables digestifs : nausées, diarrhée et dyspepsie ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -437,7 +437,7 @@
   {
     "id": "vaccinium_macrocarpon-14",
     "plant": "vaccinium_macrocarpon",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Effets indésirables cutanés : urticaire et éruption cutanée ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -457,7 +457,7 @@
   {
     "id": "vaccinium_macrocarpon-15",
     "plant": "vaccinium_macrocarpon",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "En cas d'autres effets indésirables non mentionnés ci-dessus, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": "precaution",
     "population": null,

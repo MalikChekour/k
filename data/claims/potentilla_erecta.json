@@ -471,7 +471,7 @@
   {
     "id": "potentilla_erecta-11",
     "plant": "potentilla_erecta",
-    "type": "undesirable",
+    "type": "adverse_effect",
     "statement": "Troubles gastro-intestinaux légers, tels que des nausées, peuvent survenir (indication 1) ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -491,7 +491,7 @@
   {
     "id": "potentilla_erecta-12",
     "plant": "potentilla_erecta",
-    "type": "undesirable",
+    "type": "adverse_effect",
     "statement": "Des vomissements peuvent survenir (indication 1) ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -511,7 +511,7 @@
   {
     "id": "potentilla_erecta-13",
     "plant": "potentilla_erecta",
-    "type": "undesirable",
+    "type": "adverse_effect",
     "statement": "Si d'autres effets indésirables non mentionnés ci-dessus surviennent, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": "precaution",
     "population": null,
@@ -531,7 +531,7 @@
   {
     "id": "potentilla_erecta-14",
     "plant": "potentilla_erecta",
-    "type": "undesirable",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu (indication 2, muqueuse buccale).",
     "severity": "aucune_rapportee",
     "population": null,

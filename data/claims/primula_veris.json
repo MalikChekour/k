@@ -231,7 +231,7 @@
   {
     "id": "primula_veris-add-01",
     "plant": "primula_veris",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Des réactions allergiques peuvent survenir ; leur fréquence n'est pas connue.",
     "severity": "precaution",
     "population": null,
@@ -269,7 +269,7 @@
   {
     "id": "primula_veris-add-03",
     "plant": "primula_veris",
-    "type": "labelling",
+    "type": "information",
     "statement": "Pour les extraits contenant de l'éthanol, un étiquetage spécifique à l'éthanol doit figurer sur le produit.",
     "severity": null,
     "population": null,

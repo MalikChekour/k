@@ -269,7 +269,7 @@
   {
     "id": "verbascum_densiflorum-09",
     "plant": "verbascum_densiflorum",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu.",
     "severity": "aucune_rapportee",
     "population": null,

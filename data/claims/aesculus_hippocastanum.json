@@ -416,7 +416,7 @@
   {
     "id": "aesculus_hippocastanum-add-07",
     "plant": "aesculus_hippocastanum",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Effets indésirables rapportés (usage bien établi et traditionnel par voie orale) : troubles gastro-intestinaux, maux de tête, vertiges, démangeaisons et réactions allergiques. Fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -436,7 +436,7 @@
   {
     "id": "aesculus_hippocastanum-add-08",
     "plant": "aesculus_hippocastanum",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Usage cutané (traditionnel) : réactions d'hypersensibilité de la peau (démangeaisons et érythème) rapportées. Fréquence inconnue.",
     "severity": "precaution",
     "population": null,

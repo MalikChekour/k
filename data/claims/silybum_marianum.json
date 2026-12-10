@@ -193,7 +193,7 @@
   {
     "id": "silybum_marianum-add-03",
     "plant": "silybum_marianum",
-    "type": "allergy",
+    "type": "adverse_effect",
     "statement": "Réactions allergiques possibles (dermatite, urticaire, éruption cutanée, prurit, anaphylaxie, asthme) ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,

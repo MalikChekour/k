@@ -285,7 +285,9 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["plant_allergy"]
+    "applies_to": [
+      "plant_allergy"
+    ]
   },
   {
     "id": "salix_purpurea-02",
@@ -303,7 +305,9 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["salicylate_allergy"]
+    "applies_to": [
+      "salicylate_allergy"
+    ]
   },
   {
     "id": "salix_purpurea-03",
@@ -321,7 +325,9 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["salicylate_allergy"]
+    "applies_to": [
+      "salicylate_allergy"
+    ]
   },
   {
     "id": "salix_purpurea-04",
@@ -339,7 +345,9 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["gastric_ulcer"]
+    "applies_to": [
+      "gastric_ulcer"
+    ]
   },
   {
     "id": "salix_purpurea-05",
@@ -357,7 +365,9 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["age_lt_18"]
+    "applies_to": [
+      "age_lt_18"
+    ]
   },
   {
     "id": "salix_purpurea-06",
@@ -375,7 +385,9 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["always"]
+    "applies_to": [
+      "always"
+    ]
   },
   {
     "id": "salix_purpurea-07",
@@ -393,7 +405,10 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["liver_disease", "kidney_disease"]
+    "applies_to": [
+      "liver_disease",
+      "kidney_disease"
+    ]
   },
   {
     "id": "salix_purpurea-08",
@@ -411,7 +426,9 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["bleeding_disorder"]
+    "applies_to": [
+      "bleeding_disorder"
+    ]
   },
   {
     "id": "salix_purpurea-09",
@@ -429,7 +446,9 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["pregnant"]
+    "applies_to": [
+      "pregnant"
+    ]
   },
   {
     "id": "salix_purpurea-10",
@@ -447,7 +466,9 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["always"]
+    "applies_to": [
+      "always"
+    ]
   },
   {
     "id": "salix_purpurea-11",
@@ -465,7 +486,9 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["always"]
+    "applies_to": [
+      "always"
+    ]
   },
   {
     "id": "salix_purpurea-12",
@@ -483,7 +506,9 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["always"]
+    "applies_to": [
+      "always"
+    ]
   },
   {
     "id": "salix_purpurea-13",
@@ -501,7 +526,9 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["always"]
+    "applies_to": [
+      "always"
+    ]
   },
   {
     "id": "salix_purpurea-14",
@@ -555,7 +582,10 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["pregnant", "lactating"]
+    "applies_to": [
+      "pregnant",
+      "lactating"
+    ]
   },
   {
     "id": "salix_purpurea-17",
@@ -573,7 +603,10 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["pregnant", "lactating"]
+    "applies_to": [
+      "pregnant",
+      "lactating"
+    ]
   },
   {
     "id": "salix_purpurea-18",
@@ -609,12 +642,14 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["drives"]
+    "applies_to": [
+      "drives"
+    ]
   },
   {
     "id": "salix_purpurea-20",
     "plant": "salix_purpurea",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Réactions allergiques (éruption cutanée, prurit, urticaire, asthme, exanthème) et symptômes gastro-intestinaux (nausées, vomissements, douleurs abdominales, diarrhée, dyspepsie, brûlures d'estomac) peuvent survenir.",
     "severity": "precaution",
     "population": null,
@@ -627,12 +662,14 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["always"]
+    "applies_to": [
+      "always"
+    ]
   },
   {
     "id": "salix_purpurea-21",
     "plant": "salix_purpurea",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Fréquence inconnue.",
     "severity": "donnees_absentes",
     "population": null,
@@ -650,7 +687,7 @@
   {
     "id": "salix_purpurea-22",
     "plant": "salix_purpurea",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "En cas d'autres effets indésirables non mentionnés ci-dessus, consulter un médecin ou un pharmacien.",
     "severity": "precaution",
     "population": null,
@@ -663,7 +700,9 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": ["always"]
+    "applies_to": [
+      "always"
+    ]
   },
   {
     "id": "salix_purpurea-23",

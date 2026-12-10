@@ -658,7 +658,7 @@
   {
     "id": "glycyrrhiza_glabra-add-13",
     "plant": "glycyrrhiza_glabra",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "La monographie ne décrit pas d'effets indésirables précis ; en cas de réaction, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": "donnees_absentes",
     "population": null,

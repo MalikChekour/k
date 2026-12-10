@@ -307,7 +307,7 @@
   {
     "id": "ononis_spinosa-11",
     "plant": "ononis_spinosa",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Effets indésirables : aucun effet indésirable connu.",
     "severity": "aucune_rapportee",
     "population": null,

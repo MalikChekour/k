@@ -213,7 +213,7 @@
   {
     "id": "panax_ginseng-add-01",
     "plant": "panax_ginseng",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Effets indésirables digestifs rapportés : inconfort gastrique, nausées, vomissements, diarrhée et constipation. Fréquence inconnue.",
     "severity": null,
     "population": null,
@@ -231,7 +231,7 @@
   {
     "id": "panax_ginseng-add-02",
     "plant": "panax_ginseng",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Réactions d'hypersensibilité rapportées (urticaire, démangeaisons). Fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -305,7 +305,7 @@
   {
     "id": "panax_ginseng-add-06",
     "plant": "panax_ginseng",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Insomnie rapportée. Fréquence inconnue.",
     "severity": null,
     "population": null,

@@ -285,7 +285,7 @@
   {
     "id": "melissa_officinalis-add-07",
     "plant": "melissa_officinalis",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu ; en cas d'effet indésirable, consulter un médecin ou un professionnel de santé.",
     "severity": "aucune_rapportee",
     "population": null,

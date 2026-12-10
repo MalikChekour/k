@@ -285,7 +285,7 @@
   {
     "id": "sambucus_nigra-add-06",
     "plant": "sambucus_nigra",
-    "type": "adverse_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu pour l'usage traditionnel (monographie EMA).",
     "severity": "aucune_rapportee",
     "population": null,

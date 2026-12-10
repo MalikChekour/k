@@ -322,7 +322,7 @@
   {
     "id": "ginkgo_biloba-add-08",
     "plant": "ginkgo_biloba",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Des réactions d'hypersensibilité (choc allergique) peuvent survenir ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -342,7 +342,7 @@
   {
     "id": "ginkgo_biloba-add-09",
     "plant": "ginkgo_biloba",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Des saignements de certains organes ont été rapportés (yeux, nez, cerveau, appareil digestif) ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -362,7 +362,7 @@
   {
     "id": "ginkgo_biloba-add-10",
     "plant": "ginkgo_biloba",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Effets indésirables très fréquents : maux de tête ; fréquents : vertiges.",
     "severity": null,
     "population": null,
@@ -380,7 +380,7 @@
   {
     "id": "ginkgo_biloba-add-11",
     "plant": "ginkgo_biloba",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Effets indésirables fréquents au niveau digestif : diarrhée, douleurs abdominales, nausées, vomissements.",
     "severity": null,
     "population": null,

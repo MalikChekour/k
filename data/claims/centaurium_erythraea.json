@@ -361,7 +361,7 @@
   {
     "id": "centaurium_erythraea-10",
     "plant": "centaurium_erythraea",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu. En cas de réactions indésirables, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": "aucune_rapportee",
     "population": null,

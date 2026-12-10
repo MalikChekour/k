@@ -285,7 +285,7 @@
   {
     "id": "olea_europaea-06",
     "plant": "olea_europaea",
-    "type": "undesirable",
+    "type": "adverse_effect",
     "statement": "En cas d'effets indésirables, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": "precaution",
     "population": null,
@@ -305,7 +305,7 @@
   {
     "id": "olea_europaea-07",
     "plant": "olea_europaea",
-    "type": "undesirable",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu.",
     "severity": "aucune_rapportee",
     "population": null,

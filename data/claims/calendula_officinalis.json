@@ -232,7 +232,7 @@
   {
     "id": "calendula_officinalis-add-01",
     "plant": "calendula_officinalis",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Une sensibilisation cutanée a été rapportée ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,

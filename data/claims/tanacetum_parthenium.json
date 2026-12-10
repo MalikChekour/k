@@ -250,7 +250,7 @@
   {
     "id": "tanacetum_parthenium-07",
     "plant": "tanacetum_parthenium",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Des troubles gastro-intestinaux ont été rapportés ; leur fréquence n'est pas connue.",
     "severity": "precaution",
     "population": null,

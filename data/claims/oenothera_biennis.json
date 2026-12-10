@@ -250,7 +250,7 @@
   {
     "id": "oenothera_biennis-09",
     "plant": "oenothera_biennis",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Effets indésirables rapportés : effets gastro-intestinaux, dyspepsie, nausées, ramollissement des selles, élévation de la température, réactions d'hypersensibilité telles qu'exanthème, et céphalées.",
     "severity": "precaution",
     "population": null,
@@ -270,7 +270,7 @@
   {
     "id": "oenothera_biennis-10",
     "plant": "oenothera_biennis",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Fréquence des effets indésirables inconnue.",
     "severity": "donnees_absentes",
     "population": null,
@@ -362,7 +362,7 @@
   {
     "id": "oenothera_biennis-add-01",
     "plant": "oenothera_biennis",
-    "type": "composition",
+    "type": "information",
     "statement": "Huile grasse obtenue à partir des graines d'Oenothera biennis L. ou d'Oenothera lamarckiana L., par extraction et/ou expression.",
     "severity": null,
     "population": null,

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { filterPlants, groupClaims, plantIdsForGroupQuery, rubricOf, severityLabel, sourcesOf } from './library.ts';
+import { CLAIM_TYPES, filterPlants, groupClaims, plantIdsForGroupQuery, rubricOf, severityLabel, sourcesOf } from './library.ts';
 import type { PlantData } from './safety.ts';
 
 const bundle = JSON.parse(readFileSync(new URL('./data/bundle.json', import.meta.url), 'utf-8'));
@@ -15,9 +15,19 @@ test('types EMA rangés dans la bonne rubrique', () => {
   assert.equal(rubricOf('lactation'), 'grossesse');
   assert.equal(rubricOf('pharmacodynamics'), 'savoir');
   assert.equal(rubricOf('preclinical'), 'savoir');
+  assert.equal(rubricOf('information'), 'savoir');
   assert.equal(rubricOf('adverse_effect'), 'precautions');
   assert.equal(rubricOf('contraindication'), 'precautions');
   assert.equal(rubricOf('type_inconnu'), 'precautions');
+});
+
+test('tous les types d’affirmation du bundle appartiennent à la liste fermée CLAIM_TYPES', () => {
+  const valid = new Set<string>(CLAIM_TYPES);
+  for (const p of plants) {
+    for (const c of p.claims) {
+      assert.ok(valid.has(c.type), `${c.id}: type hors liste fermée (${c.type})`);
+    }
+  }
 });
 
 test('aucune affirmation perdue au regroupement', () => {

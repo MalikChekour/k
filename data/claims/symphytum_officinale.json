@@ -308,7 +308,7 @@
   {
     "id": "symphytum_officinale-12",
     "plant": "symphytum_officinale",
-    "type": "side_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu (usage traditionnel).",
     "severity": "aucune_rapportee",
     "population": null,

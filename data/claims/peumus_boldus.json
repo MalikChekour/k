@@ -326,7 +326,7 @@
   {
     "id": "peumus_boldus-11",
     "plant": "peumus_boldus",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Réactions d'hypersensibilité (anaphylaxie) rapportées ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -346,7 +346,7 @@
   {
     "id": "peumus_boldus-12",
     "plant": "peumus_boldus",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Autres effets indésirables non mentionnés ci-dessus : consulter un médecin ou un professionnel de santé qualifié.",
     "severity": "precaution",
     "population": null,
@@ -384,7 +384,7 @@
   {
     "id": "peumus_boldus-14",
     "plant": "peumus_boldus",
-    "type": "quality",
+    "type": "warning",
     "statement": "Les teneurs en ascaridole des préparations et des médicaments à base de plante doivent être déterminées.",
     "severity": "precaution",
     "population": null,
@@ -458,7 +458,7 @@
   {
     "id": "peumus_boldus-add-03",
     "plant": "peumus_boldus",
-    "type": "quality",
+    "type": "information",
     "statement": "Deux préparations sont visées : a) substance végétale broyée et b) extrait sec DER 5:1, solvant d'extraction eau.",
     "severity": null,
     "population": null,
@@ -512,7 +512,7 @@
   {
     "id": "peumus_boldus-add-06",
     "plant": "peumus_boldus",
-    "type": "quality",
+    "type": "information",
     "statement": "La forme pharmaceutique doit être décrite par le terme complet de la Pharmacopée européenne.",
     "severity": null,
     "population": null,

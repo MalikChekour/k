@@ -323,7 +323,7 @@
   {
     "id": "melilotus_officinalis-10",
     "plant": "melilotus_officinalis",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Troubles gastro-intestinaux rapportés (voie orale) ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -343,7 +343,7 @@
   {
     "id": "melilotus_officinalis-11",
     "plant": "melilotus_officinalis",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Réactions allergiques rapportées (usage cutané) ; fréquence inconnue.",
     "severity": "precaution",
     "population": null,
@@ -363,7 +363,7 @@
   {
     "id": "melilotus_officinalis-12",
     "plant": "melilotus_officinalis",
-    "type": "adverse",
+    "type": "adverse_effect",
     "statement": "Pour tout autre effet indésirable non mentionné ci-dessus, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": "precaution",
     "population": null,

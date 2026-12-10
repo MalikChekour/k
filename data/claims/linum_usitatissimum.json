@@ -164,7 +164,7 @@
   {
     "id": "linum_usitatissimum-pos-07",
     "plant": "linum_usitatissimum",
-    "type": "duration",
+    "type": "posology",
     "statement": "Usage bien établi : si la constipation ne cède pas en 3 jours, consulter un médecin ou un pharmacien.",
     "severity": null,
     "population": null,
@@ -182,7 +182,7 @@
   {
     "id": "linum_usitatissimum-pos-08",
     "plant": "linum_usitatissimum",
-    "type": "duration",
+    "type": "posology",
     "statement": "Usage traditionnel : si les symptômes persistent plus d'une semaine pendant l'utilisation, consulter un médecin ou un professionnel de santé qualifié.",
     "severity": null,
     "population": null,
@@ -582,7 +582,7 @@
   {
     "id": "linum_usitatissimum-19",
     "plant": "linum_usitatissimum",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Météorisme (ballonnements gazeux), fréquent avec l'utilisation du produit.",
     "severity": "moderee",
     "population": null,
@@ -602,7 +602,7 @@
   {
     "id": "linum_usitatissimum-20",
     "plant": "linum_usitatissimum",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Réactions d'hypersensibilité, y compris de type anaphylactoïde, pouvant survenir très rarement.",
     "severity": "precaution",
     "population": null,
@@ -622,7 +622,7 @@
   {
     "id": "linum_usitatissimum-21",
     "plant": "linum_usitatissimum",
-    "type": "undesirable_effect",
+    "type": "adverse_effect",
     "statement": "Pour tout autre effet indésirable non mentionné, consulter un médecin ou un pharmacien.",
     "severity": "precaution",
     "population": null,

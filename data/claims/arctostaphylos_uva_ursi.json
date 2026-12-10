@@ -361,7 +361,7 @@
   {
     "id": "arctostaphylos_uva_ursi-add-05",
     "plant": "arctostaphylos_uva_ursi",
-    "type": "evidence",
+    "type": "information",
     "statement": "Produit à usage traditionnel : l'indication repose exclusivement sur un usage de longue date.",
     "severity": "donnees_absentes",
     "population": null,

@@ -397,7 +397,7 @@
   {
     "id": "plantago_lanceolata-add-09",
     "plant": "plantago_lanceolata",
-    "type": "undesirable_effects",
+    "type": "adverse_effect",
     "statement": "Aucun effet indésirable connu. En cas d'effet indésirable, consulter un médecin ou un professionnel de santé.",
     "severity": "aucune_rapportee",
     "population": null,
