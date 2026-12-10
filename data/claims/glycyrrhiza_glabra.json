@@ -257,9 +257,7 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": [
-      "always"
-    ]
+    "applies_to": []
   },
   {
     "id": "glycyrrhiza_glabra-06",

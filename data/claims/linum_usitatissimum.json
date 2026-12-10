@@ -513,9 +513,7 @@
     "status": "verifie",
     "reviewed_by": null,
     "reviewed_on": null,
-    "applies_to": [
-      "always"
-    ]
+    "applies_to": []
   },
   {
     "id": "linum_usitatissimum-16",

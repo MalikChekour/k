@@ -436,3 +436,21 @@ test('enrichissement lot 2 : alertes générales sourcées, infos de fiche sans 
   // aucune citation « Not required » n'a été retenue comme information
   for (const p of bundle.plants) for (const c of p.claims) assert.ok(!/^Not required as per Article/i.test(c.quote), c.id);
 });
+
+test('B4 : règles d’interaction étendues (palmier/warfarine, lin/opioïdes, réglisse/CYP3A4, ginkgo/efavirenz, actée et gattilier/contraceptifs)', () => {
+  const sw = assess(bundle, ['serenoa_repens'], { flags: [], meds: ['warfarine'] });
+  assert.ok(sw.alerts.some(a => a.claimId === 'serenoa_repens-05' && a.cause.startsWith('Médicament')));
+  const lo = assess(bundle, ['linum_usitatissimum'], { flags: [], meds: ['morphine'] });
+  assert.ok(lo.alerts.some(a => a.claimId === 'linum_usitatissimum-15' && a.cause.startsWith('Médicament')));
+  const gm = assess(bundle, ['glycyrrhiza_glabra'], { flags: [], meds: ['midazolam'] });
+  assert.ok(gm.alerts.some(a => a.claimId === 'glycyrrhiza_glabra-05' && a.cause.startsWith('Médicament')));
+  const ge = assess(bundle, ['ginkgo_biloba'], { flags: [], meds: ['efavirenz'] });
+  assert.ok(ge.alerts.some(a => a.claimId === 'ginkgo_biloba-add-14' && a.cause.startsWith('Médicament')));
+  assert.equal(ge.unknownMeds.length, 0);
+  const ac = assess(bundle, ['actaea_racemosa'], { flags: [], meds: ['pilule contraceptive'] });
+  assert.ok(ac.alerts.some(a => a.claimId === 'actaea_racemosa-08'));
+  assert.ok(!ac.notes.some(n => n.status === 'non_couvert'));
+  const vc = assess(bundle, ['vitex_agnus_castus'], { flags: [], meds: ['pilule contraceptive'] });
+  assert.ok(vc.alerts.some(a => a.claimId === 'vitex_agnus_castus-08'));
+  assert.ok(!vc.notes.some(n => n.status === 'non_couvert'));
+});

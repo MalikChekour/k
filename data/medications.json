@@ -74,15 +74,17 @@
     },
     {
       "id": "antiretroviral",
-      "fr": "Antirétroviral (inhibiteur de protéase / INTI)",
+      "fr": "Antirétroviral (inhibiteur de protéase / INTI / INNTI)",
       "substances": [
         "fosamprenavir",
         "indinavir",
         "saquinavir",
         "ritonavir",
+        "efavirenz",
         "invirase",
         "norvir",
-        "kaletra"
+        "kaletra",
+        "sustiva"
       ]
     },
     {

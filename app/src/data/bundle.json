@@ -2815,9 +2815,7 @@
      "population": "patients traités par éfavirenz",
      "status": "verifie",
      "reviewed_by": null,
-     "applies_to": [
-      "always"
-     ],
+     "applies_to": [],
      "source": "EU herbal monograph on Ginkgo biloba L., folium (EMA/HMPC)",
      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-ginkgo-biloba-l-folium_en.pdf",
      "quote": "Concomitant use of G. biloba preparations and efavirenz is not recommended"
@@ -10687,9 +10685,7 @@
      "population": null,
      "status": "verifie",
      "reviewed_by": null,
-     "applies_to": [
-      "always"
-     ],
+     "applies_to": [],
      "source": "European Union herbal monograph on Glycyrrhiza glabra L.; Glycyrrhiza inflata Bat.; Glycyrrhiza uralensis Fisch., radix (EMA/HMPC/108399/2024, Final - Revision 1, 04 March 2026)",
      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-glycyrrhiza-glabra-l-glycyrrhiza-inflata-bat-glycyrrhiza-uralensis-fisch-radix-revision-1_en.pdf",
      "quote": "Caution is advised when liquorice is taken concomitantly with drugs known to be substrate of CYP3A4"
@@ -18192,9 +18188,7 @@
      "population": null,
      "status": "verifie",
      "reviewed_by": null,
-     "applies_to": [
-      "always"
-     ],
+     "applies_to": [],
      "source": "European Union herbal monograph on Serenoa repens (W. Bartram) Small, fructus (EMA/HMPC/280079/2013)",
      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-serenoa-repens-w-bartram-small-fructus_en.pdf",
      "quote": "A few cases of suspected interactions with warfarin have been reported."
@@ -28780,9 +28774,7 @@
      "population": null,
      "status": "verifie",
      "reviewed_by": null,
-     "applies_to": [
-      "always"
-     ],
+     "applies_to": [],
      "source": "European Union herbal monograph on Linum usitatissimum L., semen (EMA/HMPC/377675/2014)",
      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-linum-usitatissimum-l-semen_en.pdf",
      "quote": "linseed should be used together with medicinal products known to inhibit peristaltic movement (e.g. opioids, loperamide) only under medical supervision."
@@ -38775,15 +38767,17 @@
   },
   {
    "id": "antiretroviral",
-   "fr": "Antirétroviral (inhibiteur de protéase / INTI)",
+   "fr": "Antirétroviral (inhibiteur de protéase / INTI / INNTI)",
    "substances": [
     "fosamprenavir",
     "indinavir",
     "saquinavir",
     "ritonavir",
+    "efavirenz",
     "invirase",
     "norvir",
-    "kaletra"
+    "kaletra",
+    "sustiva"
    ]
   },
   {
@@ -39335,6 +39329,36 @@
    "plant": "hypericum_perforatum",
    "class": "antidepresseur_isrs",
    "claim": "hypericum_perforatum-add-03"
+  },
+  {
+   "plant": "serenoa_repens",
+   "class": "anticoagulant_coumarinique",
+   "claim": "serenoa_repens-05"
+  },
+  {
+   "plant": "linum_usitatissimum",
+   "class": "opioide",
+   "claim": "linum_usitatissimum-15"
+  },
+  {
+   "plant": "glycyrrhiza_glabra",
+   "class": "substrats_cyp_pgp",
+   "claim": "glycyrrhiza_glabra-05"
+  },
+  {
+   "plant": "ginkgo_biloba",
+   "class": "antiretroviral",
+   "claim": "ginkgo_biloba-add-14"
+  },
+  {
+   "plant": "actaea_racemosa",
+   "class": "contraceptif_hormonal",
+   "claim": "actaea_racemosa-08"
+  },
+  {
+   "plant": "vitex_agnus_castus",
+   "class": "contraceptif_hormonal",
+   "claim": "vitex_agnus_castus-08"
   }
  ],
  "usages": [

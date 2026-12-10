@@ -318,5 +318,35 @@
     "plant": "hypericum_perforatum",
     "class": "antidepresseur_isrs",
     "claim": "hypericum_perforatum-add-03"
+  },
+  {
+    "plant": "serenoa_repens",
+    "class": "anticoagulant_coumarinique",
+    "claim": "serenoa_repens-05"
+  },
+  {
+    "plant": "linum_usitatissimum",
+    "class": "opioide",
+    "claim": "linum_usitatissimum-15"
+  },
+  {
+    "plant": "glycyrrhiza_glabra",
+    "class": "substrats_cyp_pgp",
+    "claim": "glycyrrhiza_glabra-05"
+  },
+  {
+    "plant": "ginkgo_biloba",
+    "class": "antiretroviral",
+    "claim": "ginkgo_biloba-add-14"
+  },
+  {
+    "plant": "actaea_racemosa",
+    "class": "contraceptif_hormonal",
+    "claim": "actaea_racemosa-08"
+  },
+  {
+    "plant": "vitex_agnus_castus",
+    "class": "contraceptif_hormonal",
+    "claim": "vitex_agnus_castus-08"
   }
 ]
