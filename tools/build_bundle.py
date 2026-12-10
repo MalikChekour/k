@@ -154,7 +154,7 @@ def main():
            "groups": [{"id": g["id"], "fr": g["fr"], "note": g["note"], "plants": g["plants"]} for g in groups],
            "diets": diets_out}
     os.makedirs(os.path.join(root, "app", "src", "data"), exist_ok=True)
-    json.dump(out, open(os.path.join(root, "app", "src", "data", "bundle.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(out, open(os.path.join(root, "app", "src", "data", "bundle.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(plants)} plantes, {len(claims)} affirmations, {len(rules)} règles, {len(meds['classes'])} classes, {len(diets_out)} régimes")
 
 

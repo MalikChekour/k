@@ -84,7 +84,8 @@
       "claims": [
         "foeniculum_vulgare-ind-02",
         "rubus_idaeus-ind-01",
-        "capsella_bursa_pastoris-ind-01"
+        "capsella_bursa_pastoris-ind-01",
+        "vitex_agnus_castus-ind-01"
       ]
     },
     {
@@ -114,7 +115,9 @@
         "solidago_virgaurea-ind-01",
         "cucurbita_pepo-ind-01",
         "polygonum_aviculare-ind-03",
-        "prunus_africana-ind-01"
+        "prunus_africana-ind-01",
+        "serenoa_repens-ind-01",
+        "olea_europaea-ind-01"
       ]
     },
     {
