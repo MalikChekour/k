@@ -14,6 +14,7 @@ import { Safety } from './src/screens/Safety';
 import { Lab } from './src/screens/Lab';
 import { Armoire } from './src/screens/Armoire';
 import { About } from './src/screens/About';
+import { Diets } from './src/screens/Diets';
 
 type Tab = 'lib' | 'mix' | 'secu' | 'armoire' | 'lab';
 const TABS: { id: Tab; label: string }[] = [
@@ -29,6 +30,7 @@ function Shell() {
   const [ready, setReady] = useState(false);
   const [writable, setWritable] = useState(false);
   const [about, setAbout] = useState(false);
+  const [dietsOpen, setDietsOpen] = useState(false);
   const [seed, setSeed] = useState<{ n: number; ids: string[] }>({ n: 0, ids: [] });
   const fontsReady = useAppFonts();
 
@@ -59,9 +61,14 @@ function Shell() {
       <View style={s.header}>
         <View style={s.row}>
           <Text style={s.brand} accessibilityRole="header">Apothecaria<Text style={{ color: C.gold }}>.</Text></Text>
-          <Pressable onPress={() => setAbout(true)} accessibilityRole="button" accessibilityLabel="Ouvrir Sources et méthode" style={{ minHeight: 44, justifyContent: 'center' }}>
-            <Text style={s.link}>Sources</Text>
-          </Pressable>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+            <Pressable onPress={() => setDietsOpen(true)} accessibilityRole="button" accessibilityLabel="Ouvrir Régimes alimentaires" style={{ minHeight: 44, justifyContent: 'center' }}>
+              <Text style={s.link}>Régimes</Text>
+            </Pressable>
+            <Pressable onPress={() => setAbout(true)} accessibilityRole="button" accessibilityLabel="Ouvrir Sources et méthode" style={{ minHeight: 44, justifyContent: 'center' }}>
+              <Text style={s.link}>Sources</Text>
+            </Pressable>
+          </View>
         </View>
         <Notice />
       </View>
@@ -82,6 +89,7 @@ function Shell() {
         ))}
       </View>
       <PlantSheet plant={open} onClose={() => setOpen(null)} favorites={armoire.favorites} writable={writable && ready} onToggleFav={id => update(toggleFavorite(armoire, id))} />
+      <Diets visible={dietsOpen} onClose={() => setDietsOpen(false)} />
       <About visible={about} onClose={() => setAbout(false)} />
     </SafeAreaView>
   );

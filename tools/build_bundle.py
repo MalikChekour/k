@@ -18,6 +18,14 @@ VALID_CLAIM_TYPES = frozenset({
     "preclinical", "information",
 })
 
+VALID_DIET_CATEGORIES = frozenset({
+    "cardiovasculaire", "metabolique", "digestif", "vegetal", "idees_recues",
+})
+
+VALID_DIET_EVIDENCE = frozenset({
+    "documente", "indication_specifique", "non_valide",
+})
+
 
 def check_claim_type(claim):
     t = claim.get("type")
@@ -93,6 +101,36 @@ def main():
     for g in groups:
         for pid in g["plants"]:
             if pid not in plant_ids: errors.append(f"famille {g['id']}: plante inconnue {pid}")
+
+    # Régimes alimentaires sourcés (PubMed PMID vérifiés)
+    diets_doc = load("data/diets.json")
+    diets = diets_doc["diets"]
+    diet_ids = set()
+    for d in diets:
+        did = d.get("id", "?")
+        if did in diet_ids: errors.append(f"regime {did}: identifiant en double")
+        diet_ids.add(did)
+        if d.get("status") not in ("verifie", "publie"):
+            errors.append(f"regime {did}: statut {d.get('status')} refuse")
+        if d.get("status") == "publie" and not (d.get("reviewed_by") and d.get("reviewed_on")):
+            errors.append(f"regime {did}: publie sans relecteur")
+        if d.get("category") not in VALID_DIET_CATEGORIES:
+            errors.append(f"regime {did}: categorie inconnue {d.get('category')!r}")
+        if d.get("evidence_status") not in VALID_DIET_EVIDENCE:
+            errors.append(f"regime {did}: evidence_status inconnu {d.get('evidence_status')!r}")
+        for field in ("fr", "why", "for_whom", "foods_recommended", "caution"):
+            if not (d.get(field) or "").strip():
+                errors.append(f"regime {did}: champ {field} vide")
+        srcs = d.get("sources") or []
+        if not srcs:
+            errors.append(f"regime {did}: aucune source")
+        for src in srcs:
+            if src.get("kind") != "pmid" or not str(src.get("pmid", "")).isdigit():
+                errors.append(f"regime {did}: source doit citer un PMID numerique")
+            if not (src.get("title") or "").strip() or not (src.get("quote") or "").strip():
+                errors.append(f"regime {did}: titre ou extrait manquant")
+            if src.get("url") != f"https://pubmed.ncbi.nlm.nih.gov/{src.get('pmid')}/":
+                errors.append(f"regime {did}: url PubMed incoherente")
     if errors:
         sys.exit("BUILD REFUSE :\n  " + "\n  ".join(errors))
 
@@ -104,12 +142,20 @@ def main():
     for p in plants:
         p["claims"] = by_plant.get(p["id"], [])
 
+    diets_out = [{
+        "id": d["id"], "fr": d["fr"], "category": d["category"], "evidence_status": d["evidence_status"],
+        "why": d["why"], "for_whom": d["for_whom"], "foods_recommended": d["foods_recommended"],
+        "caution": d["caution"], "status": d["status"], "reviewed_by": d.get("reviewed_by"),
+        "sources": [{"pmid": s["pmid"], "title": s["title"], "url": s["url"], "quote": s["quote"]} for s in d["sources"]],
+    } for d in diets]
+
     out = {"plants": plants, "classes": meds["classes"], "rules": [{"plant": r["plant"], "class": r["class"], "claim": r["claim"]} for r in rules],
            "usages": [{"id": u["id"], "fr": u["fr"], "claims": u["claims"]} for u in usages], "infusions": infusions,
-           "groups": [{"id": g["id"], "fr": g["fr"], "note": g["note"], "plants": g["plants"]} for g in groups]}
+           "groups": [{"id": g["id"], "fr": g["fr"], "note": g["note"], "plants": g["plants"]} for g in groups],
+           "diets": diets_out}
     os.makedirs(os.path.join(root, "app", "src", "data"), exist_ok=True)
     json.dump(out, open(os.path.join(root, "app", "src", "data", "bundle.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"{len(plants)} plantes, {len(claims)} affirmations, {len(rules)} règles, {len(meds['classes'])} classes")
+    print(f"{len(plants)} plantes, {len(claims)} affirmations, {len(rules)} règles, {len(meds['classes'])} classes, {len(diets_out)} régimes")
 
 
 if __name__ == "__main__":

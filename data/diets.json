@@ -1,0 +1,166 @@
+{
+  "note": "Repères éducatifs sur les grands types de régimes alimentaires et l'état de la science sur le régime par groupe sanguin. Chaque fiche est adossée à une ou plusieurs publications PubMed (PMID) vérifiées automatiquement, et non encore relue par un professionnel de santé.",
+  "diets": [
+    {
+      "id": "mediterraneen",
+      "fr": "Régime méditerranéen",
+      "category": "cardiovasculaire",
+      "evidence_status": "documente",
+      "why": "Réduire le risque d’événements cardiovasculaires majeurs (infarctus, AVC, mortalité cardiovasculaire) dans l’essai PREDIMED chez des personnes à haut risque cardiovasculaire.",
+      "for_whom": "Adultes souhaitant une alimentation équilibrée au quotidien, et particulièrement personnes présentant un risque cardiovasculaire élevé (surveillance médicale conseillée).",
+      "foods_recommended": "Légumes, fruits, légumineuses, céréales complètes, huile d’olive vierge extra, fruits à coque (noix, amandes, noisettes), poisson et volaille ; consommation limitée de viandes rouges, charcuteries et produits ultra-transformés.",
+      "caution": "L’huile d’olive et les fruits à coque sont denses en énergie : les portions restent à adapter selon vos besoins. En cas d’allergie aux fruits à coque ou de pathologie spécifique, adaptez avec un médecin ou un diététicien.",
+      "status": "verifie",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "sources": [
+        {
+          "kind": "pmid",
+          "pmid": "29897866",
+          "title": "Primary Prevention of Cardiovascular Disease with a Mediterranean Diet Supplemented with Extra-Virgin Olive Oil or Nuts.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29897866/",
+          "quote": "In this study involving persons at high cardiovascular risk, the incidence of major cardiovascular events was lower among those assigned to a Mediterranean diet supplemented with extra-virgin olive oil or nuts than among those assigned to a reduced-fat diet."
+        }
+      ]
+    },
+    {
+      "id": "dash",
+      "fr": "Régime DASH (hypertension)",
+      "category": "cardiovasculaire",
+      "evidence_status": "documente",
+      "why": "Abaisser la pression artérielle systolique et diastolique, en prévention comme en accompagnement nutritionnel de l’hypertension artérielle.",
+      "for_whom": "Adultes présentant une hypertension artérielle ou une pression artérielle élevée, ainsi que toute personne cherchant un modèle alimentaire riche en végétaux et modéré en sel et graisses saturées.",
+      "foods_recommended": "Fruits et légumes en abondance, produits laitiers pauvres en matières grasses, céréales complètes, volaille, poisson et fruits à coque ; réduction nette des graisses saturées, du sel (sodium), des boissons sucrées et des viandes rouges.",
+      "caution": "Ne remplace jamais un traitement antihypertenseur prescrit. En cas d’insuffisance rénale chronique, un apport élevé en potassium (fruits, légumes) doit impérativement être discuté avec le médecin.",
+      "status": "verifie",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "sources": [
+        {
+          "kind": "pmid",
+          "pmid": "9099655",
+          "title": "A clinical trial of the effects of dietary patterns on blood pressure. DASH Collaborative Research Group.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9099655/",
+          "quote": "A diet rich in fruits, vegetables, and low-fat dairy foods and with reduced saturated and total fat can substantially lower blood pressure. This diet offers an additional nutritional approach to preventing and treating hypertension."
+        }
+      ]
+    },
+    {
+      "id": "index_glycemique_bas",
+      "fr": "Alimentation à index glycémique bas",
+      "category": "metabolique",
+      "evidence_status": "documente",
+      "why": "Améliorer l’équilibre glycémique (baisse modeste mais significative de l’HbA1c et de la glycémie à jeun) ainsi que certains marqueurs lipidiques et tensionnels, en complément du traitement.",
+      "for_whom": "Adultes vivant avec un diabète de type 1 ou de type 2 (en particulier diabète de type 2 modérément équilibré), dans le cadre d’un suivi médical et diététique.",
+      "foods_recommended": "Légumineuses (lentilles, pois chiches, haricots), céréales complètes peu raffinées (avoine, orge, pain complet au levain), légumes non féculents, fruits entiers plutôt que jus ; limitation des sucres ajoutés et farines raffinées.",
+      "caution": "Ne dispense pas du suivi glycémique ni des traitements antidiabétiques ou de l’insuline : tout changement alimentaire important peut nécessiter d’ajuster les doses avec le médecin pour éviter les hypoglycémies.",
+      "status": "verifie",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "sources": [
+        {
+          "kind": "pmid",
+          "pmid": "34348965",
+          "title": "Effect of low glycaemic index or load dietary patterns on glycaemic control and cardiometabolic risk factors in diabetes: systematic review and meta-analysis of randomised controlled trials.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34348965/",
+          "quote": "This synthesis suggests that low GI/GL dietary patterns result in small important improvements in established targets of glycaemic control, blood lipids, adiposity, blood pressure, and inflammation beyond concurrent treatment with hyperglycaemia drugs or insulin, predominantly in adults with moderately controlled type 1 and type 2 diabetes."
+        }
+      ]
+    },
+    {
+      "id": "pauvre_en_fodmaps",
+      "fr": "Régime pauvre en FODMAPs",
+      "category": "digestif",
+      "evidence_status": "documente",
+      "why": "Réduire les symptômes digestifs (ballonnements, douleurs abdominales, troubles du transit) à court terme dans le syndrome de l’intestin irritable (SII), avec des données émergentes à long terme.",
+      "for_whom": "Adultes ayant un diagnostic établi de syndrome de l’intestin irritable (SII), idéalement accompagnés par un diététicien pour identifier les déclencheurs personnels.",
+      "foods_recommended": "Réduction temporaire des glucides fermentescibles (FODMAPs : certains oignons/ail, légumineuses, blé, lactose, pommes/poires, polyols), remplacés par des alternatives bien tolérées (riz, avoine, carotte, courgette, agrumes, produits sans lactose), suivie d’une phase de réintroduction progressive pour élargir l’alimentation.",
+      "caution": "Régime restrictif qui n’est pas destiné à être suivi strictement à vie : il doit être personnalisé avec un diététicien afin d’éviter les carences, les restrictions inutiles et l’appauvrissement du microbiote.",
+      "status": "verifie",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "sources": [
+        {
+          "kind": "pmid",
+          "pmid": "36096789",
+          "title": "Diet and irritable bowel syndrome: an update from a UK consensus meeting.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36096789/",
+          "quote": "There is good evidence for the use of a LFD at short-term follow-up, with emerging evidence demonstrating its efficacy at long-term follow-up."
+        }
+      ]
+    },
+    {
+      "id": "sans_gluten",
+      "fr": "Régime sans gluten strict",
+      "category": "digestif",
+      "evidence_status": "indication_specifique",
+      "why": "Traitement indispensable des maladies liées au gluten d’origine immunitaire (maladie cœliaque, ataxie au gluten). Hors pathologie prouvée, les preuves de bénéfice ne sont ni robustes ni convaincantes.",
+      "for_whom": "Personnes atteintes de maladie cœliaque diagnostiquée (ou d’une autre pathologie immunitaire liée au gluten). Non recommandé en population générale sans diagnostic.",
+      "foods_recommended": "Exclusion stricte du blé, de l’orge et du seigle (et des produits contaminés) ; privilégier les aliments naturellement sans gluten (riz, maïs, sarrasin, quinoa, pommes de terre, légumineuses, fruits, légumes, viandes/poissons nature) plutôt que des produits industriels sans gluten ultra-transformés.",
+      "caution": "Ne commencez jamais un régime sans gluten avant d’avoir réalisé les examens médicaux de dépistage de la maladie cœliaque (cela fausse le diagnostic). Sans maladie prouvée, éviter le gluten peut exposer à des effets indésirables (coût, déséquilibres nutritionnels).",
+      "status": "verifie",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "sources": [
+        {
+          "kind": "pmid",
+          "pmid": "29606920",
+          "title": "Health Benefits and Adverse Effects of a Gluten-Free Diet in Non-Celiac Disease Patients.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29606920/",
+          "quote": "However, high-quality evidence supporting gluten avoidance for physical symptoms or diseases other than those specifically known to be caused by immune-mediated responses to gluten is neither robust nor convincing. In fact, gluten avoidance may be associated with adverse effects in patients without proven gluten-related diseases."
+        }
+      ]
+    },
+    {
+      "id": "vegetarien_vegetalien",
+      "fr": "Alimentation végétarienne ou végétalienne planifiée",
+      "category": "vegetal",
+      "evidence_status": "documente",
+      "why": "Associée à un risque réduit de certaines maladies chroniques (cardiopathie ischémique, diabète de type 2, hypertension, obésité) grâce à une alimentation riche en fibres et pauvre en graisses saturées, lorsqu’elle est correctement planifiée.",
+      "for_whom": "Personnes choisissant de réduire ou d’exclure les produits animaux, à condition de planifier les apports nutritionnels (en particulier pendant la grossesse, l’allaitement, l’enfance ou chez les personnes âgées).",
+      "foods_recommended": "Légumes, fruits, céréales complètes, légumineuses, produits à base de soja, noix et graines variés ; pour les végétaliens, une source fiable de vitamine B12 (aliments enrichis ou complément alimentaire) est indispensable.",
+      "caution": "Une alimentation végétale non planifiée expose à des carences (notamment vitamine B12, et selon les cas fer, calcium, iode, oméga-3 ou vitamine D). Un bilan et un accompagnement diététique sont recommandés.",
+      "status": "verifie",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "sources": [
+        {
+          "kind": "pmid",
+          "pmid": "27886704",
+          "title": "Position of the Academy of Nutrition and Dietetics: Vegetarian Diets.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27886704/",
+          "quote": "Vegans need reliable sources of vitamin B-12, such as fortified foods or supplements."
+        }
+      ]
+    },
+    {
+      "id": "groupe_sanguin",
+      "fr": "Régime selon le groupe sanguin (O, A, B, AB)",
+      "category": "idees_recues",
+      "evidence_status": "non_valide",
+      "why": "Idée populaire selon laquelle chaque groupe sanguin ABO devrait suivre un régime spécifique pour améliorer sa santé. Les revues systématiques et études cliniques n’ont trouvé aucune preuve scientifique validant cette hypothèse.",
+      "for_whom": "Aucun groupe sanguin ne justifie un régime spécifique : les bénéfices parfois ressentis viennent simplement d’une alimentation plus riche en végétaux et moins transformée, indépendamment du groupe O, A, B ou AB.",
+      "foods_recommended": "Aucune recommandation alimentaire ne dépend de votre groupe sanguin. Pour une alimentation soutenue par des données scientifiques, reportez-vous aux modèles validés (ex. alimentation variée de type méditerranéen ou DASH selon vos besoins).",
+      "caution": "Écarter des familles entières d’aliments sur la seule base du groupe sanguin n’apporte aucun bénéfice prouvé et peut créer des restrictions inutiles ou des déséquilibres nutritionnels.",
+      "status": "verifie",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "sources": [
+        {
+          "kind": "pmid",
+          "pmid": "23697707",
+          "title": "Blood type diets lack supporting evidence: a systematic review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23697707/",
+          "quote": "No studies that showed the health effects of ABO blood type diets were identified. No evidence currently exists to validate the purported health benefits of blood type diets."
+        },
+        {
+          "kind": "pmid",
+          "pmid": "24454746",
+          "title": "ABO genotype, 'blood-type' diet and cardiometabolic risk factors.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24454746/",
+          "quote": "Adherence to certain 'Blood-Type' diets is associated with favorable effects on some cardiometabolic risk factors, but these associations were independent of an individual's ABO genotype, so the findings do not support the 'Blood-Type' diet hypothesis."
+        }
+      ]
+    }
+  ]
+}
