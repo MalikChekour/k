@@ -12,7 +12,8 @@ import {
   type Armoire as ArmoireData,
 } from '../armoire';
 import { F } from '../fonts';
-import { C, Chip, Notice, s } from './shared';
+import { UI_ART } from '../uiArt';
+import { C, Chip, HeroBanner, Notice, SectionHeader, Tap, s } from './shared';
 import { ProfileEditor } from './ProfileEditor';
 
 type Props = {
@@ -56,35 +57,44 @@ export function Armoire({ armoire, writable, onChange, onOpen, onWipe, onCheck }
 
   return (
     <ScrollView contentContainerStyle={s.pad}>
-      <Text style={s.h1} accessibilityRole="header">Mon armoire</Text>
-      <Text style={s.muted}>
-        Vos données restent sur ce téléphone. Le stockage local n’est PAS chiffré : évitez de l’utiliser sur un appareil partagé.
-      </Text>
+      <HeroBanner
+        image={UI_ART.armoire}
+        kicker="STOCKAGE LOCAL UNIQUEMENT"
+        title="Mon armoire"
+        subtitle="Vos plantes favorites et vos profils familiaux restent sur ce téléphone. Le stockage local n’est PAS chiffré : évitez un appareil partagé."
+        stats={[`${favs.length} favorite${favs.length > 1 ? 's' : ''}`, `${armoire.profiles.length}/${MAX_PROFILES} profils`, `Actif : ${current.name}`]}
+      />
+
       {!writable && <Text style={s.warn}>Lecture impossible : rien ne sera enregistré tant que l’app n’a pas pu lire votre armoire.</Text>}
 
-      <Text style={s.tag}>PLANTES FAVORITES</Text>
-      {favs.length === 0 && <Text style={s.muted}>Aucune favorite. Ajoutez-en depuis une fiche plante.</Text>}
+      <SectionHeader label="PLANTES FAVORITES" count={favs.length} />
+      {favs.length === 0 && (
+        <View style={[s.card, { backgroundColor: C.cream }]}>
+          <Text style={s.muted}>Aucune favorite. Ajoutez-en depuis l’herbier ou une fiche plante.</Text>
+        </View>
+      )}
       {favs.length > 0 && (
-        <Pressable onPress={() => onCheck(favs.map(p => p.id))} accessibilityRole="button" accessibilityLabel="Vérifier la sécurité de mes plantes favorites"
-          style={{ backgroundColor: C.ink, borderRadius: 24, minHeight: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 }}>
-          <Text style={{ color: '#FFFFFF', fontSize: 16, fontFamily: F.bold }}>Vérifier la sécurité de mes {favs.length} favorite{favs.length > 1 ? 's' : ''}</Text>
-        </Pressable>
+        <Tap onPress={() => onCheck(favs.map(p => p.id))} accessibilityRole="button" accessibilityLabel="Vérifier la sécurité de mes plantes favorites" style={s.primaryBtn}>
+          <Text style={s.primaryBtnTxt}>Vérifier la sécurité de mes {favs.length} favorite{favs.length > 1 ? 's' : ''}</Text>
+        </Tap>
       )}
       {favs.map(p => (
         <View key={p.id} style={s.card}>
-          <Pressable onPress={() => onOpen(p)} accessibilityRole="button" accessibilityLabel={`Ouvrir la fiche ${p.fr}`}>
-            <Text style={s.h2}>{p.fr}</Text>
-            <Text style={s.latin}>{p.latin}</Text>
-          </Pressable>
-          <Pressable onPress={() => removeFav(p.id)} disabled={!writable} accessibilityRole="button" accessibilityLabel={`Retirer ${p.fr} des favoris`} style={{ minHeight: 44, justifyContent: 'center' }}>
-            <Text style={s.link}>Retirer des favoris</Text>
-          </Pressable>
+          <View style={s.row}>
+            <Pressable onPress={() => onOpen(p)} accessibilityRole="button" accessibilityLabel={`Ouvrir la fiche ${p.fr}`} style={{ flex: 1 }}>
+              <Text style={s.h2}>{p.fr}</Text>
+              <Text style={s.latin}>{p.latin}</Text>
+            </Pressable>
+            <Pressable onPress={() => removeFav(p.id)} disabled={!writable} accessibilityRole="button" accessibilityLabel={`Retirer ${p.fr} des favoris`} style={{ minHeight: 44, justifyContent: 'center' }}>
+              <Text style={s.link}>Retirer</Text>
+            </Pressable>
+          </View>
         </View>
       ))}
 
-      <Text style={s.tag}>PROFILS FAMILIAUX ({armoire.profiles.length}/{MAX_PROFILES})</Text>
+      <SectionHeader label="PROFILS FAMILIAUX" count={`${armoire.profiles.length}/${MAX_PROFILES}`} />
       <Text style={s.muted}>
-        Profil actif : {current.name} (utilisé par Sécurité et Mélange).
+        Profil actif : <Text style={{ color: C.ink, fontFamily: F.bold }}>{current.name}</Text> (utilisé par Sécurité et Mélange).
       </Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingRight: 20 }}>
         {armoire.profiles.map(p => (
@@ -95,7 +105,7 @@ export function Armoire({ armoire, writable, onChange, onOpen, onWipe, onCheck }
       {armoire.profiles.length < MAX_PROFILES && (
         <View style={s.row} pointerEvents={writable ? 'auto' : 'none'}>
           <TextInput
-            style={[s.input, { flex: 1, textAlign: 'left', marginRight: 8 }]}
+            style={[s.input, { flex: 1, textAlign: 'left' }]}
             value={newName}
             onChangeText={setNewName}
             onSubmitEditing={createProfile}
@@ -103,26 +113,31 @@ export function Armoire({ armoire, writable, onChange, onOpen, onWipe, onCheck }
             placeholderTextColor={C.muted}
             accessibilityLabel="Nom du nouveau profil familial"
           />
-          <Pressable onPress={createProfile} disabled={!writable || !newName.trim()} accessibilityRole="button" accessibilityLabel="Ajouter ce profil familial"
-            style={{ backgroundColor: C.ink, borderRadius: 20, minHeight: 44, paddingHorizontal: 16, justifyContent: 'center', opacity: writable && newName.trim() ? 1 : 0.45 }}>
+          <Tap
+            onPress={createProfile}
+            disabled={!writable || !newName.trim()}
+            accessibilityRole="button"
+            accessibilityLabel="Ajouter ce profil familial"
+            style={{ backgroundColor: C.ink, borderRadius: 999, minHeight: 48, paddingHorizontal: 18, justifyContent: 'center', opacity: writable && newName.trim() ? 1 : 0.45 }}
+          >
             <Text style={{ color: '#FFFFFF', fontSize: 14, fontFamily: F.bold }}>Ajouter</Text>
-          </Pressable>
+          </Tap>
         </View>
       )}
 
       {armoire.profiles.length > 1 && (
         <Pressable onPress={askRemoveProfile} disabled={!writable} accessibilityRole="button" accessibilityLabel={`Supprimer le profil ${current.name}`} style={{ alignSelf: 'flex-start', minHeight: 40, justifyContent: 'center' }}>
-          <Text style={{ color: C.red, fontSize: 14 }}>Supprimer le profil « {current.name} »</Text>
+          <Text style={{ color: C.red, fontFamily: F.medium, fontSize: 14 }}>Supprimer le profil « {current.name} »</Text>
         </Pressable>
       )}
 
-      <Text style={s.tag}>PROFIL DE SANTÉ : {current.name.toUpperCase()}</Text>
-      <View pointerEvents={writable ? 'auto' : 'none'} style={{ opacity: writable ? 1 : 0.5 }}>
-        <ProfileEditor profile={current.profile} onChange={setProfile} />
+      <SectionHeader label={`PROFIL DE SANTÉ : ${current.name.toUpperCase()}`} />
+      <View style={[s.card, { opacity: writable ? 1 : 0.5 }]} pointerEvents={writable ? 'auto' : 'none'}>
+        <ProfileEditor key={current.id} profile={current.profile} onChange={setProfile} />
       </View>
 
-      <Pressable onPress={wipe} disabled={!writable} accessibilityRole="button" accessibilityLabel="Effacer toutes mes données de ce téléphone" style={{ minHeight: 44, justifyContent: 'center', marginTop: 16 }}>
-        <Text style={{ color: C.red, fontSize: 15 }}>Effacer mes données de ce téléphone</Text>
+      <Pressable onPress={wipe} disabled={!writable} accessibilityRole="button" accessibilityLabel="Effacer toutes mes données de ce téléphone" style={{ minHeight: 44, justifyContent: 'center', marginTop: 8 }}>
+        <Text style={{ color: C.red, fontFamily: F.medium, fontSize: 14.5 }}>Effacer mes données de ce téléphone</Text>
       </Pressable>
       <Notice />
     </ScrollView>

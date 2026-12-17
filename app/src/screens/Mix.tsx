@@ -6,7 +6,8 @@ import type { Profile } from '../safety';
 import { bundle, plants } from '../bundle';
 import { plantsForUsage } from '../usages';
 import { styleFor } from '../plantStyle';
-import { Chip, C, SafetyReport, Source, VerdictBar, s } from './shared';
+import { UI_ART } from '../uiArt';
+import { Chip, C, HeroBanner, SafetyReport, SectionHeader, Source, VerdictBar, s } from './shared';
 import { ProfileSummary } from './ProfileEditor';
 
 /** Mélange par symptôme. Le contrôle de sécurité tourne à chaque modification, AVANT la composition. */
@@ -28,14 +29,25 @@ export function Mix({ profile }: { profile: Profile }) {
 
   return (
     <ScrollView ref={ref} contentContainerStyle={s.pad} stickyHeaderIndices={[1]}>
-      <Text style={s.h1} accessibilityRole="header">Mélange par symptôme</Text>
+      <HeroBanner
+        image={UI_ART.mix}
+        kicker="COMPOSITION & TISANES"
+        title="Mélange par symptôme"
+        subtitle="Sélectionnez des plantes par indication EMA : la sécurité tourne automatiquement à chaque ajout."
+        stats={[`${bundle.usages.length} usages EMA`, `${selected.length} dans le mélange`]}
+      />
       <View style={{ backgroundColor: C.bg, paddingBottom: 4 }}>
         {selected.length > 0 && <VerdictBar r={report} count={selected.length} onPress={() => ref.current?.scrollTo({ y: 0, animated: true })} />}
       </View>
-      <Text style={s.tag}>VOTRE MÉLANGE : SÉCURITÉ VÉRIFIÉE AUTOMATIQUEMENT</Text>
-      <ProfileSummary profile={profile} />
+
+      <SectionHeader label="VOTRE MÉLANGE : SÉCURITÉ AUTOMATIQUE" count={selected.length} />
+      <View style={s.card}>
+        <ProfileSummary profile={profile} />
+      </View>
       {selected.length === 0 ? (
-        <Text style={s.muted}>Ajoutez une plante ci-dessous : le contrôle de sécurité s’affiche aussitôt.</Text>
+        <View style={[s.card, { backgroundColor: C.cream }]}>
+          <Text style={s.muted}>Ajoutez une plante ci-dessous : le contrôle de sécurité s’affiche aussitôt.</Text>
+        </View>
       ) : (
         <>
           <SafetyReport r={report} />
@@ -61,12 +73,12 @@ export function Mix({ profile }: { profile: Profile }) {
                   />
                 </View>
                 {d && (
-                  <>
+                  <View style={{ backgroundColor: C.cream, borderRadius: 14, padding: 12, borderWidth: 1, borderColor: C.line, gap: 4 }}>
                     <Text style={s.muted}>{d.label} : {d.min_g}{d.max_g !== d.min_g ? `–${d.max_g}` : ''} g dans {d.water_ml} mL (dose unitaire citée par l’EMA)</Text>
                     <Pressable onPress={() => { const c = pl?.claims.find(x => x.id === d.claim); if (c) Linking.openURL(c.url); }} accessibilityRole="link" accessibilityLabel="Ouvrir la source de la dose">
-                      <Text style={s.link}>Voir la source</Text>
+                      <Text style={s.link}>Voir la source ↗</Text>
                     </Pressable>
-                  </>
+                  </View>
                 )}
               </View>
             );
@@ -75,7 +87,7 @@ export function Mix({ profile }: { profile: Profile }) {
         </>
       )}
 
-      <Text style={s.tag}>CHOISIR PAR USAGE (issu des indications EMA)</Text>
+      <SectionHeader label="CHOISIR PAR USAGE (INDICATIONS EMA)" count={hits.length} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingRight: 20 }}>
         {bundle.usages.map(u => <Chip key={u.id} label={u.fr} on={cat === u.id} onPress={() => setCat(u.id)} />)}
       </ScrollView>
@@ -86,7 +98,9 @@ export function Mix({ profile }: { profile: Profile }) {
           <Text style={s.latin}>{h.latin}</Text>
           <Text style={s.body}>{h.statement}</Text>
           <Source quote={h.quote} url={h.url} source={h.source} />
-          <Chip label={mix[h.plantId] !== undefined ? `Dans le mélange : ${h.plantFr}` : `Ajouter ${h.plantFr}`} on={mix[h.plantId] !== undefined} onPress={() => toggle(h.plantId)} />
+          <View style={{ alignSelf: 'flex-start', marginTop: 4 }}>
+            <Chip label={mix[h.plantId] !== undefined ? `Dans le mélange : ${h.plantFr}` : `Ajouter ${h.plantFr}`} on={mix[h.plantId] !== undefined} onPress={() => toggle(h.plantId)} />
+          </View>
         </View>
       ))}
     </ScrollView>

@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { diets, plants } from '../bundle';
 import { sourcesOf } from '../library';
 import credits from '../data/credits.json';
-import { C, EDU, s } from './shared';
+import { C, EDU, SectionHeader, s } from './shared';
 
 const METHOD = [
   'Chaque affirmation clinique sur les plantes est copiée mot pour mot depuis une monographie officielle (EMA, Comité des médicaments à base de plantes, ou monographies de l’OMS pour certaines plantes chinoises) et contrôlée automatiquement. Les monographies de l’OMS signalent quand aucun essai clinique contrôlé n’existe : la fiche le reprend.',
@@ -26,15 +26,20 @@ export function About({ visible, onClose }: { visible: boolean; onClose: () => v
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
       <View style={s.sheet}>
-        <ScrollView contentContainerStyle={{ padding: 20, paddingTop: insets.top + 12, paddingBottom: 56 + insets.bottom, gap: 10 }}>
-          <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Fermer Sources et méthode" style={{ alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center' }}>
-            <Text style={[s.close, { paddingLeft: 0 }]}>← Retour</Text>
+        <ScrollView contentContainerStyle={{ padding: 18, paddingTop: insets.top + 12, paddingBottom: 56 + insets.bottom, gap: 12 }}>
+          <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Fermer Sources et méthode"
+            style={{ alignSelf: 'flex-start', minHeight: 42, justifyContent: 'center', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 999, paddingHorizontal: 16 }}>
+            <Text style={[s.close, { padding: 0 }]}>← Retour</Text>
           </Pressable>
           <Text style={s.h1} accessibilityRole="header">Sources et méthode</Text>
           <Text style={s.notice}>{EDU}</Text>
-          <Text style={s.h3}>Méthode</Text>
-          {METHOD.map((m, i) => <Text key={i} style={s.muted}>• {m}</Text>)}
-          <Text style={s.h3}>Documents officiels plantes ({sources.length})</Text>
+
+          <SectionHeader label="MÉTHODE" count={METHOD.length} />
+          <View style={s.card}>
+            {METHOD.map((m, i) => <Text key={i} style={s.muted}>• {m}</Text>)}
+          </View>
+
+          <SectionHeader label="DOCUMENTS OFFICIELS PLANTES" count={sources.length} />
           {sources.map(src => (
             <View key={src.url} style={s.claim}>
               <Text style={s.body}>{src.title}</Text>
@@ -44,7 +49,8 @@ export function About({ visible, onClose }: { visible: boolean; onClose: () => v
               </Pressable>
             </View>
           ))}
-          <Text style={s.h3}>Publications PubMed — Régimes alimentaires ({dietSources.length})</Text>
+
+          <SectionHeader label="PUBLICATIONS PUBMED — RÉGIMES" count={dietSources.length} />
           {dietSources.map(src => (
             <View key={src.pmid} style={s.claim}>
               <Text style={s.body}>{src.title}</Text>
@@ -54,13 +60,17 @@ export function About({ visible, onClose }: { visible: boolean; onClose: () => v
               </Pressable>
             </View>
           ))}
-          <Text style={s.h3}>Crédits photos</Text>
-          <Text style={s.muted}>Photos sous licence libre d’usage. Les plantes sans photo affichent un motif dessiné.</Text>
-          {photos.map(p => (
-            <Pressable key={p.id} onPress={() => Linking.openURL(p.page_url)} accessibilityRole="link" accessibilityLabel={`Photo de ${p.fr} par ${p.author ?? 'auteur inconnu'}`} style={{ minHeight: 44, justifyContent: 'center' }}>
-              <Text style={s.muted}><Text style={{ color: C.ink }}>{p.fr}</Text> · {p.author ?? 'auteur inconnu'} · {p.license} · {p.provider} ↗</Text>
-            </Pressable>
-          ))}
+
+          <SectionHeader label="CRÉDITS PHOTOS" count={photos.length} />
+          <View style={s.card}>
+            <Text style={s.muted}>Photos botaniques sous licence libre d’usage (espèces validées à l’œil). Les illustrations éditoriales des bannières sont purement décoratives.</Text>
+            {photos.map(p => (
+              <Pressable key={p.id} onPress={() => Linking.openURL(p.page_url)} accessibilityRole="link" accessibilityLabel={`Photo de ${p.fr} par ${p.author ?? 'auteur inconnu'}`} style={{ minHeight: 40, justifyContent: 'center' }}>
+                <Text style={s.muted}><Text style={{ color: C.ink }}>{p.fr}</Text> · {p.author ?? 'auteur inconnu'} · {p.license} · {p.provider} ↗</Text>
+              </Pressable>
+            ))}
+          </View>
+
           <Text style={s.muted}>Hors périmètre pour l’instant : médecines traditionnelles chinoise et ayurvédique (aucune source vérifiée dans ce projet), et les plantes sans monographie EMA intégrée (une monographie = une plante, ajoutée par lots vérifiés).</Text>
         </ScrollView>
       </View>

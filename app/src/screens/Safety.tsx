@@ -1,9 +1,11 @@
 import React, { useRef, useState } from 'react';
-import { ScrollView, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { assess, normalize } from '../safety';
 import type { Profile } from '../safety';
 import { bundle, plants } from '../bundle';
-import { C, Chip, SafetyReport, VerdictBar, s } from './shared';
+import { F } from '../fonts';
+import { UI_ART } from '../uiArt';
+import { C, Chip, HeroBanner, SafetyReport, SectionHeader, VerdictBar, s } from './shared';
 import { ProfileSummary } from './ProfileEditor';
 
 /**
@@ -19,27 +21,57 @@ export function Safety({ profile, seed }: { profile: Profile; seed?: string[] })
   const nq = normalize(q);
   const pool = plants.filter(p => !sel.includes(p.id) && (nq === '' || normalize(p.fr + ' ' + p.latin).includes(nq)));
   const chosen = sel.map(id => plants.find(p => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p);
+
   return (
     <ScrollView ref={ref} contentContainerStyle={s.pad} stickyHeaderIndices={[1]} keyboardShouldPersistTaps="handled">
-      <Text style={s.h1} accessibilityRole="header">Vérificateur de sécurité</Text>
+      <HeroBanner
+        image={UI_ART.safety}
+        kicker="CONTRÔLE DÉTERMINISTE & GRATUIT"
+        title="Vérificateur de sécurité"
+        subtitle="Croise vos plantes avec votre profil local (médicaments, grossesse, contre-indications EMA)."
+        stats={[`${bundle.rules.length} règles`, `${Object.keys(bundle.medications).length} classes`, '100 % local']}
+      />
       <View style={{ backgroundColor: C.bg, paddingBottom: 4 }}>
         {sel.length > 0 && <VerdictBar r={r} count={sel.length} onPress={() => ref.current?.scrollTo({ y: 0, animated: true })} />}
       </View>
-      <ProfileSummary profile={profile} />
+
+      <View style={s.card}>
+        <ProfileSummary profile={profile} />
+      </View>
+
       {sel.length === 0 ? (
-        <Text style={s.muted}>Choisissez une ou plusieurs plantes ci-dessous : le constat s’affiche en haut de l’écran et reste visible pendant que vous faites défiler.</Text>
+        <View style={[s.card, { backgroundColor: C.cream }]}>
+          <Text style={s.muted}>Choisissez une ou plusieurs plantes ci-dessous : le constat s’affiche en haut de l’écran et reste visible pendant que vous faites défiler.</Text>
+        </View>
       ) : (
         <>
-          <Text style={s.tag}>Ma sélection (toucher pour retirer)</Text>
+          <SectionHeader label="MA SÉLECTION (TOUCHER POUR RETIRER)" count={chosen.length} />
           <View style={s.wrap}>
             {chosen.map(p => <Chip key={p.id} label={p.fr} on onPress={() => toggle(p.id)} />)}
           </View>
           <SafetyReport r={r} />
         </>
       )}
-      <Text style={s.tag}>Ajouter une plante</Text>
-      <TextInput style={[s.input, s.inputWide]} value={q} onChangeText={setQ} placeholder="Rechercher une plante…" placeholderTextColor={C.muted}
-        accessibilityLabel="Rechercher une plante à vérifier" autoCorrect={false} />
+
+      <SectionHeader label="AJOUTER UNE PLANTE" count={pool.length} />
+      <View style={s.searchWrap}>
+        <Text style={{ color: C.gold, fontSize: 16 }} accessibilityElementsHidden importantForAccessibility="no">{'\u2315'}</Text>
+        <TextInput
+          style={s.searchInput}
+          value={q}
+          onChangeText={setQ}
+          placeholder="Rechercher une plante…"
+          placeholderTextColor={C.muted}
+          accessibilityLabel="Rechercher une plante à vérifier"
+          autoCorrect={false}
+        />
+        {q.length > 0 && (
+          <Pressable onPress={() => setQ('')} hitSlop={8} accessibilityRole="button" accessibilityLabel="Effacer la recherche"
+            style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ color: C.ink, fontFamily: F.bold, fontSize: 13 }}>×</Text>
+          </Pressable>
+        )}
+      </View>
       <View style={s.wrap}>
         {pool.map(p => <Chip key={p.id} label={p.fr} on={false} onPress={() => toggle(p.id)} />)}
       </View>

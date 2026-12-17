@@ -5,7 +5,7 @@ import type { PlantData } from './src/safety';
 import { EMPTY_ARMOIRE, toggleFavorite } from './src/armoire';
 import type { Armoire as ArmoireData } from './src/armoire';
 import { clearArmoire, loadArmoire, saveArmoire } from './src/storage';
-import { C, Notice, s } from './src/screens/shared';
+import { C, Notice, Tap, s } from './src/screens/shared';
 import { useAppFonts } from './src/fonts';
 import { Library } from './src/screens/Library';
 import { PlantSheet } from './src/screens/PlantSheet';
@@ -17,9 +17,13 @@ import { About } from './src/screens/About';
 import { Diets } from './src/screens/Diets';
 
 type Tab = 'lib' | 'mix' | 'secu' | 'armoire' | 'lab';
-const TABS: { id: Tab; label: string }[] = [
-  { id: 'lib', label: 'Plantes' }, { id: 'mix', label: 'Mélange' }, { id: 'secu', label: 'Sécurité' },
-  { id: 'armoire', label: 'Armoire' }, { id: 'lab', label: 'Labo' },
+const T = '\uFE0E';
+const TABS: { id: Tab; label: string; icon: string }[] = [
+  { id: 'lib', label: 'Plantes', icon: '\u2766' },
+  { id: 'mix', label: 'Mélange', icon: '\u2697' + T },
+  { id: 'secu', label: 'Sécurité', icon: '\u2696' + T },
+  { id: 'armoire', label: 'Armoire', icon: '\u25C8' },
+  { id: 'lab', label: 'Labo', icon: '\u25CE' },
 ];
 
 function Shell() {
@@ -57,17 +61,19 @@ function Shell() {
   if (!fontsReady) return <View style={s.root} />;
   return (
     <SafeAreaView style={s.root} edges={['top']}>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle="dark-content" backgroundColor={C.bg} />
       <View style={s.header}>
         <View style={s.row}>
-          <Text style={s.brand} accessibilityRole="header">Apothecaria<Text style={{ color: C.gold }}>.</Text></Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-            <Pressable onPress={() => setDietsOpen(true)} accessibilityRole="button" accessibilityLabel="Ouvrir Régimes alimentaires" style={{ minHeight: 44, justifyContent: 'center' }}>
-              <Text style={s.link}>Régimes</Text>
-            </Pressable>
-            <Pressable onPress={() => setAbout(true)} accessibilityRole="button" accessibilityLabel="Ouvrir Sources et méthode" style={{ minHeight: 44, justifyContent: 'center' }}>
-              <Text style={s.link}>Sources</Text>
-            </Pressable>
+          <Text style={s.brand} accessibilityRole="header">
+            Apothecaria<Text style={{ color: C.gold }}>.</Text>
+          </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Tap onPress={() => setDietsOpen(true)} accessibilityRole="button" accessibilityLabel="Ouvrir Régimes alimentaires" style={s.headerPill}>
+              <Text style={s.headerPillTxt}>Régimes</Text>
+            </Tap>
+            <Tap onPress={() => setAbout(true)} accessibilityRole="button" accessibilityLabel="Ouvrir Sources et méthode" style={s.headerPill}>
+              <Text style={s.headerPillTxt}>Sources</Text>
+            </Tap>
           </View>
         </View>
         <Notice />
@@ -82,11 +88,22 @@ function Shell() {
         {tab === 'lab' && <Lab />}
       </View>
       <View style={[s.tabs, { paddingBottom: 10 + insets.bottom }]} accessibilityRole="tablist">
-        {TABS.map(k => (
-          <Pressable key={k.id} style={[s.tab, tab === k.id && s.tabActive]} onPress={() => { if (k.id !== 'secu') setSeed(v => ({ ...v, ids: [] })); setTab(k.id); }} accessibilityRole="tab" accessibilityState={{ selected: tab === k.id }} accessibilityLabel={k.label}>
-            <Text style={[s.tabTxt, tab === k.id && s.tabOn]}>{k.label}</Text>
-          </Pressable>
-        ))}
+        {TABS.map(k => {
+          const on = tab === k.id;
+          return (
+            <Pressable
+              key={k.id}
+              style={[s.tab, on && s.tabActive]}
+              onPress={() => { if (k.id !== 'secu') setSeed(v => ({ ...v, ids: [] })); setTab(k.id); }}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={k.label}
+            >
+              <Text style={[s.tabIcon, on && s.tabIconOn]} accessibilityElementsHidden importantForAccessibility="no">{k.icon}</Text>
+              <Text style={[s.tabTxt, on && s.tabOn]}>{k.label}</Text>
+            </Pressable>
+          );
+        })}
       </View>
       <PlantSheet plant={open} onClose={() => setOpen(null)} favorites={armoire.favorites} writable={writable && ready} onToggleFav={id => update(toggleFavorite(armoire, id))} />
       <Diets visible={dietsOpen} onClose={() => setDietsOpen(false)} />

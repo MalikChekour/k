@@ -17,9 +17,12 @@ export function ProfileSummary({ profile }: { profile: Profile }) {
   for (const [id, label] of FLAGS) if ((profile.flags ?? []).includes(id)) labels.push(label.toLowerCase());
   if ((profile.meds ?? []).length) labels.push(`médicaments : ${(profile.meds ?? []).join(', ')}`);
   return (
-    <Text style={s.muted} accessibilityLabel="Profil utilisé pour le contrôle">
-      {labels.length ? `Profil utilisé : ${labels.join(' · ')}.` : 'Profil vide. Renseignez-le dans l’onglet Armoire pour un contrôle plus pertinent.'}
-    </Text>
+    <View style={{ gap: 4 }}>
+      <Text style={s.tag}>PROFIL UTILISÉ</Text>
+      <Text style={s.muted} accessibilityLabel="Profil utilisé pour le contrôle">
+        {labels.length ? `${labels.join(' · ')}.` : 'Profil vide. Renseignez-le dans l’onglet Armoire pour un contrôle plus pertinent.'}
+      </Text>
+    </View>
   );
 }
 
@@ -30,7 +33,7 @@ export function ProfileEditor({ profile, onChange }: { profile: Profile; onChang
   const flags = profile.flags ?? [];
   const toggleFlag = (id: string) => set({ flags: flags.includes(id) ? flags.filter(x => x !== id) : [...flags, id] });
   return (
-    <View style={{ gap: 12 }}>
+    <View style={{ gap: 14 }}>
       <View style={s.wrap}>
         <Chip label="Enceinte" on={!!profile.pregnant} onPress={() => set({ pregnant: !profile.pregnant })} />
         <Chip label="Allaitement" on={!!profile.lactating} onPress={() => set({ lactating: !profile.lactating })} />
@@ -46,18 +49,20 @@ export function ProfileEditor({ profile, onChange }: { profile: Profile; onChang
           accessibilityLabel="Âge en années"
         />
       </View>
-      <Text style={s.tag}>MÉDICAMENTS (séparés par une virgule)</Text>
-      <TextInput
-        style={[s.input, s.inputWide]}
-        value={medsText}
-        onChangeText={t => {
-          setMedsText(t);
-          set({ meds: t.split(/[,;\n]/).map(x => x.trim()).filter(Boolean) });
-        }}
-        placeholder="ex. warfarine, pilule contraceptive"
-        placeholderTextColor={C.muted}
-        accessibilityLabel="Médicaments pris, séparés par une virgule"
-      />
+      <View style={{ gap: 6 }}>
+        <Text style={s.tag}>MÉDICAMENTS (séparés par une virgule)</Text>
+        <TextInput
+          style={[s.input, s.inputWide]}
+          value={medsText}
+          onChangeText={t => {
+            setMedsText(t);
+            set({ meds: t.split(/[,;\n]/).map(x => x.trim()).filter(Boolean) });
+          }}
+          placeholder="ex. warfarine, pilule contraceptive"
+          placeholderTextColor={C.muted}
+          accessibilityLabel="Médicaments pris, séparés par une virgule"
+        />
+      </View>
     </View>
   );
 }

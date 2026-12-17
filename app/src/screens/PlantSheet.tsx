@@ -21,8 +21,10 @@ const RUBRIC_ICON: Record<string, string> = { indication: ICON.target, posologie
 
 function Line({ icon, label, children }: { icon: string; label: string; children: React.ReactNode }) {
   return (
-    <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
-      <Text style={{ fontSize: 19, width: 26, textAlign: 'center', color: C.ink, fontFamily: undefined }} accessibilityElementsHidden importantForAccessibility="no">{icon}</Text>
+    <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+      <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: '#FFF8EA', borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center', marginTop: 2 }}>
+        <Text style={{ fontSize: 16, textAlign: 'center', color: C.ink, fontFamily: undefined }} accessibilityElementsHidden importantForAccessibility="no">{icon}</Text>
+      </View>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={s.tag}>{label}</Text>
         <Text style={s.body}>{children}</Text>
@@ -36,8 +38,11 @@ function Overview({ plant }: { plant: PlantData }) {
   const o = overviewOf(plant, bundle);
   const cr = (credits as Record<string, { author?: string; license?: string }>)[plant.id];
   return (
-    <View style={{ marginHorizontal: 20, marginTop: 16, backgroundColor: C.soft, borderRadius: 20, padding: 16, gap: 12 }}>
-      <Text style={s.h2} accessibilityRole="header">À retenir</Text>
+    <View style={{ marginHorizontal: 18, marginTop: 16, backgroundColor: C.soft, borderRadius: 24, padding: 18, gap: 14, borderWidth: 1, borderColor: C.line }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <View style={s.secDot} />
+        <Text style={s.h2} accessibilityRole="header">À retenir</Text>
+      </View>
       <Line icon={ICON.part} label="Partie utilisée">{o.part}</Line>
       {o.usages.length > 0 && <Line icon={ICON.target} label="Proposée pour">{o.usages.join(' · ')}</Line>}
       {o.infusion && <Line icon={ICON.prep} label="Préparation décrite par l’EMA">{o.infusion.label}</Line>}
@@ -59,8 +64,10 @@ const EMPTY_NOTE: Record<string, string> = {
 function ClaimView({ c }: { c: Claim }) {
   return (
     <View style={s.claim}>
-      {c.severity ? <Badge severity={c.severity} /> : null}
-      {c.population ? <Text style={s.tag}>{c.population}</Text> : null}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+        {c.severity ? <Badge severity={c.severity} /> : null}
+        {c.population ? <Text style={s.tag}>{c.population}</Text> : null}
+      </View>
       <Text style={s.body}>{c.statement}</Text>
       <Source quote={c.quote} url={c.url} source={c.source} reviewed={!!c.reviewed_by} />
     </View>
@@ -80,16 +87,16 @@ export function PlantSheet({ plant, onClose, favorites, writable, onToggleFav }:
       <View style={s.sheet}>
         {plant && groups && st && (
           <ScrollView contentContainerStyle={{ paddingBottom: 56 + insets.bottom }}>
-            <View style={{ height: photo ? 340 : 260, backgroundColor: st.tint, overflow: 'hidden' }}>
+            <View style={{ height: photo ? 350 : 260, backgroundColor: st.tint, overflow: 'hidden' }}>
               {photo
                 ? <Image source={photo} style={{ position: 'absolute', width: '100%', height: '100%' }} resizeMode="cover" accessibilityLabel={`Photo : ${plant.fr}`} />
                 : <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingTop: 30 }}><Bloom st={st} size={140} /></View>}
               <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Fermer la fiche"
-                style={{ position: 'absolute', top: insets.top + 8, left: 16, minHeight: 44, justifyContent: 'center', backgroundColor: '#FFFFFFE6', borderRadius: 22, paddingHorizontal: 16 }}>
+                style={{ position: 'absolute', top: insets.top + 10, left: 16, minHeight: 44, justifyContent: 'center', backgroundColor: '#FFF8EAEB', borderWidth: 1, borderColor: C.line, borderRadius: 999, paddingHorizontal: 16 }}>
                 <Text style={[s.close, { padding: 0 }]}>← Retour</Text>
               </Pressable>
             </View>
-            <View style={{ marginTop: -30, backgroundColor: C.bg, borderTopLeftRadius: 32, borderTopRightRadius: 32, paddingHorizontal: 20, paddingTop: 24, gap: 4 }}>
+            <View style={{ marginTop: -32, backgroundColor: C.bg, borderTopLeftRadius: 32, borderTopRightRadius: 32, paddingHorizontal: 20, paddingTop: 24, gap: 5 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: st.color }} />
                 <Text style={s.tag}>{plant.part}</Text>
@@ -97,7 +104,7 @@ export function PlantSheet({ plant, onClose, favorites, writable, onToggleFav }:
               <Text style={s.h1} accessibilityRole="header">{plant.fr}</Text>
               <Text style={s.latin}>{plant.latin}</Text>
               {(bundle.groups ?? []).filter(g => g.plants.includes(plant.id)).map(g => (
-                <View key={g.id} style={{ marginTop: 10, backgroundColor: C.soft, borderRadius: 16, padding: 12, gap: 4 }}>
+                <View key={g.id} style={{ marginTop: 10, backgroundColor: C.soft, borderRadius: 18, padding: 14, borderWidth: 1, borderColor: C.line, gap: 4 }}>
                   <Text style={s.tag}>Famille : {g.fr}</Text>
                   <Text style={s.warn}>{g.note}</Text>
                 </View>
@@ -111,18 +118,20 @@ export function PlantSheet({ plant, onClose, favorites, writable, onToggleFav }:
               </View>
             </View>
             <Overview plant={plant} />
-            <View style={{ padding: 20, gap: 12 }}>
+            <View style={{ paddingHorizontal: 18, paddingTop: 14, gap: 14 }}>
               {RUBRICS.map(r => (
                 <View key={r.id} style={{ gap: 10 }}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12 }}>
                     <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: st.color }} />
                     <Text style={s.h2} accessibilityRole="header">{RUBRIC_ICON[r.id] ? RUBRIC_ICON[r.id] + ' ' : ''}{r.fr}</Text>
                   </View>
                   {r.id === 'posologie' && groups[r.id].length > 0 && (
-                    <View style={{ backgroundColor: C.soft, borderRadius: 16, padding: 12 }}><Text style={s.warn}>{POSOLOGY_NOTE}</Text></View>
+                    <View style={{ backgroundColor: C.cream, borderRadius: 14, padding: 12, borderWidth: 1, borderColor: C.line }}>
+                      <Text style={s.warn}>{POSOLOGY_NOTE}</Text>
+                    </View>
                   )}
                   {groups[r.id].length === 0
-                    ? <Text style={s.muted}>{EMPTY_NOTE[r.id] ?? 'Rien de renseigné dans notre base pour cette rubrique.'}</Text>
+                    ? <Text style={s.muted}>{EMPTY_NOTE[r.id] ?? 'Aucune donnée dans notre base pour cette rubrique.'}</Text>
                     : groups[r.id].map(c => <ClaimView key={c.id} c={c} />)}
                 </View>
               ))}

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Animated, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import type { ImageSourcePropType } from 'react-native';
 import type { Assessment, Alert as SafetyAlert } from '../safety';
 import { severityLabel } from '../library';
 import { F } from '../fonts';
@@ -8,8 +9,10 @@ import { F } from '../fonts';
 // une couleur propre à chaque plante. Mots clés en gras, extraits officiels repliés (un toucher pour les lire).
 // Les noms de clés historiques (green, gold…) sont conservés pour les écrans : seules les valeurs ont changé.
 export const C = {
-  bg: '#FFF8EA', card: '#FFFFFF', line: '#EADFC9', ink: '#17382F', text: '#17382F', body: '#2B3B35', muted: '#5F6D66',
-  gold: '#C8402A', green: '#2F7D4F', amber: '#965800', red: '#B3261E', grey: '#5F6D66', rule: '#D9CDB4', sun: '#F5B731', soft: '#FFE9C7',
+  bg: '#FFF8EA', cream: '#FCF6E8', card: '#FFFFFF', line: '#EADFC9', border: '#EDE2CC',
+  ink: '#17382F', text: '#17382F', body: '#2B3B35', muted: '#5F6D66',
+  gold: '#C8402A', green: '#2F7D4F', sage: '#E7F2EA', amber: '#965800', red: '#B3261E',
+  grey: '#5F6D66', rule: '#D9CDB4', sun: '#F5B731', soft: '#FFE9C7',
 };
 export const SEV_COLOR: Record<string, string> = {
   contraindiquee: C.red, majeure: C.red, moderee: C.amber, precaution: C.amber, donnees_absentes: C.grey, aucune_rapportee: C.grey,
@@ -21,7 +24,7 @@ export function Tap({ onPress, style, children, ...rest }: React.ComponentProps<
   const v = React.useRef(new Animated.Value(1)).current;
   const to = (x: number) => Animated.spring(v, { toValue: x, useNativeDriver: true, speed: 40, bounciness: 8 }).start();
   return (
-    <Pressable onPress={onPress} onPressIn={() => to(0.96)} onPressOut={() => to(1)} {...rest}>
+    <Pressable onPress={onPress} onPressIn={() => to(0.97)} onPressOut={() => to(1)} {...rest}>
       <Animated.View style={[style as object, { transform: [{ scale: v }] }]}>{children as React.ReactNode}</Animated.View>
     </Pressable>
   );
@@ -31,22 +34,70 @@ export function Tap({ onPress, style, children, ...rest }: React.ComponentProps<
 export function Reveal({ i = 0, children }: { i?: number; children: React.ReactNode }) {
   const v = React.useRef(new Animated.Value(0)).current;
   React.useEffect(() => {
-    Animated.timing(v, { toValue: 1, duration: 380, delay: Math.min(i, 8) * 55, useNativeDriver: true }).start();
+    Animated.timing(v, { toValue: 1, duration: 360, delay: Math.min(i, 8) * 45, useNativeDriver: true }).start();
   }, []);
-  return <Animated.View style={{ opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }] }}>{children}</Animated.View>;
+  return <Animated.View style={{ opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }}>{children}</Animated.View>;
+}
+
+/** Bannière éditoriale illustrée : illustration botanique plein cadre en haut, typographie sur parchemin dessous. */
+export function HeroBanner({
+  image, kicker, title, subtitle, stats,
+}: {
+  image: ImageSourcePropType;
+  kicker?: string;
+  title: string;
+  subtitle?: string;
+  stats?: string[];
+}) {
+  return (
+    <View style={s.hero}>
+      <View style={s.heroMedia}>
+        <Image source={image} style={s.heroImg} resizeMode="cover" accessibilityElementsHidden importantForAccessibility="no" />
+      </View>
+      <View style={s.heroBody}>
+        {kicker ? <Text style={s.tag}>{kicker}</Text> : null}
+        <Text style={s.h1} accessibilityRole="header">{title}</Text>
+        {subtitle ? <Text style={s.muted}>{subtitle}</Text> : null}
+        {stats && stats.length > 0 ? (
+          <View style={s.statRow}>
+            {stats.map((st, idx) => (
+              <View key={idx} style={s.statPill}>
+                <Text style={s.statTxt}>{st}</Text>
+              </View>
+            ))}
+          </View>
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
+/** En-tête de section éditorial avec marqueur botanique et filet discret. */
+export function SectionHeader({ label, count }: { label: string; count?: string | number }) {
+  return (
+    <View style={s.secHead}>
+      <View style={s.secDot} />
+      <Text style={[s.tag, { flex: 1 }]}>{label}</Text>
+      {count !== undefined ? (
+        <View style={s.secCount}>
+          <Text style={s.secCountTxt}>{count}</Text>
+        </View>
+      ) : null}
+    </View>
+  );
 }
 
 /** Extrait officiel + lien, repliés par défaut : on lit d'abord l'essentiel, la preuve est à un toucher. */
 export function Source({ quote, url, source, reviewed }: { quote: string; url: string; source: string; reviewed?: boolean }) {
   const [open, setOpen] = React.useState(false);
   return (
-    <View style={{ gap: 6 }}>
+    <View style={s.sourceBox}>
       <Pressable onPress={() => setOpen(o => !o)} accessibilityRole="button" accessibilityState={{ expanded: open }}
-        accessibilityLabel="Extrait officiel" style={{ minHeight: 40, justifyContent: 'center' }}>
+        accessibilityLabel="Extrait officiel" style={{ minHeight: 38, justifyContent: 'center' }}>
         <Text style={s.link}>{open ? '▾ Masquer l’extrait officiel' : '▸ Voir l’extrait officiel'}</Text>
       </Pressable>
       {open && (
-        <View style={{ gap: 6 }}>
+        <View style={{ gap: 6, paddingBottom: 6 }}>
           <Text style={s.quote}>« {quote} »</Text>
           <Pressable onPress={() => Linking.openURL(url)} accessibilityRole="link" accessibilityLabel={`Source : ${source}`}>
             <Text style={s.link}>{source} ↗</Text>
@@ -102,8 +153,9 @@ export function Chip({ label, on, onPress }: { label: string; on: boolean; onPre
 }
 
 export function AlertCard({ a }: { a: SafetyAlert }) {
+  const accent = SEV_COLOR[a.severity ?? ''] ?? C.amber;
   return (
-    <View style={s.claim}>
+    <View style={[s.claim, { borderLeftWidth: 4, borderLeftColor: accent }]}>
       <View style={s.row}>
         <Text style={s.tag}>{a.plantFr}</Text>
         <Badge severity={a.severity} />
@@ -132,25 +184,37 @@ export function SafetyReport({ r }: { r: Assessment }) {
   );
 }
 
-const SHADOW = { shadowColor: '#7A5C1E', shadowOpacity: 0.12, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 3 } as const;
+const SHADOW = { shadowColor: '#5C4315', shadowOpacity: 0.08, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 3 } as const;
 
 export const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: C.bg },
-  pad: { padding: 20, gap: 14, paddingBottom: 40 },
-  h1: { color: C.ink, fontFamily: F.title, fontSize: 34, lineHeight: 38, letterSpacing: -1 },
-  h2: { color: C.ink, fontFamily: F.heading, fontSize: 20, lineHeight: 25, letterSpacing: -0.3 },
-  h3: { color: C.gold, fontFamily: F.bold, fontSize: 12.5, letterSpacing: 1.4, textTransform: 'uppercase', marginTop: 18 },
-  latin: { color: C.muted, fontFamily: F.italic, fontSize: 16 },
-  body: { color: C.body, fontFamily: F.body, fontSize: 16, lineHeight: 25 },
-  quote: { color: C.muted, fontFamily: F.italic, fontSize: 14.5, lineHeight: 22, paddingLeft: 12, borderLeftWidth: 3, borderLeftColor: C.sun },
-  muted: { color: C.muted, fontFamily: F.body, fontSize: 13.5, lineHeight: 19 },
+  pad: { paddingHorizontal: 18, paddingTop: 14, gap: 14, paddingBottom: 42 },
+  h1: { color: C.ink, fontFamily: F.title, fontSize: 30, lineHeight: 35, letterSpacing: -0.9 },
+  h2: { color: C.ink, fontFamily: F.heading, fontSize: 19, lineHeight: 24, letterSpacing: -0.3 },
+  h3: { color: C.gold, fontFamily: F.bold, fontSize: 12, letterSpacing: 1.4, textTransform: 'uppercase', marginTop: 16 },
+  latin: { color: C.muted, fontFamily: F.italic, fontSize: 15 },
+  body: { color: C.body, fontFamily: F.body, fontSize: 15.5, lineHeight: 24 },
+  quote: { color: C.muted, fontFamily: F.italic, fontSize: 14, lineHeight: 21, paddingLeft: 12, borderLeftWidth: 3, borderLeftColor: C.sun },
+  muted: { color: C.muted, fontFamily: F.body, fontSize: 13.5, lineHeight: 19.5 },
   link: { color: C.gold, fontFamily: F.bold, fontSize: 13.5 },
   ok: { color: C.green, fontFamily: F.medium, fontSize: 12.5 },
   warn: { color: C.amber, fontFamily: F.medium, fontSize: 12.5, lineHeight: 18 },
-  notice: { color: C.muted, fontFamily: F.body, fontSize: 12, lineHeight: 17 },
-  card: { backgroundColor: C.card, borderRadius: 20, padding: 16, gap: 6, ...SHADOW },
-  verdict: { borderRadius: 22, padding: 18, gap: 10 },
-  verdictTxt: { fontFamily: F.title, fontSize: 24, lineHeight: 29, letterSpacing: -0.5 },
+  notice: { color: C.muted, fontFamily: F.body, fontSize: 11.5, lineHeight: 16 },
+  hero: { backgroundColor: C.card, borderRadius: 26, borderWidth: 1, borderColor: C.border, overflow: 'hidden', ...SHADOW },
+  heroMedia: { height: 150, backgroundColor: C.cream, borderBottomWidth: 1, borderBottomColor: C.border },
+  heroImg: { width: '100%', height: '100%' },
+  heroBody: { paddingHorizontal: 18, paddingVertical: 16, gap: 6, backgroundColor: C.card },
+  statRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 },
+  statPill: { backgroundColor: C.cream, borderWidth: 1, borderColor: C.line, borderRadius: 999, paddingVertical: 4, paddingHorizontal: 10 },
+  statTxt: { color: C.ink, fontFamily: F.medium, fontSize: 12 },
+  secHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 },
+  secDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: C.gold },
+  secCount: { backgroundColor: C.soft, borderRadius: 999, paddingVertical: 2, paddingHorizontal: 9 },
+  secCountTxt: { color: C.ink, fontFamily: F.bold, fontSize: 11.5 },
+  sourceBox: { backgroundColor: '#FAF4E6', borderRadius: 14, paddingHorizontal: 12, borderWidth: 1, borderColor: '#EFE4CE', gap: 4, marginTop: 4 },
+  card: { backgroundColor: C.card, borderRadius: 22, padding: 16, gap: 8, borderWidth: 1, borderColor: C.border, ...SHADOW },
+  verdict: { borderRadius: 22, padding: 18, gap: 10, ...SHADOW },
+  verdictTxt: { fontFamily: F.title, fontSize: 23, lineHeight: 28, letterSpacing: -0.5 },
   vbar: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 18, paddingVertical: 10, paddingHorizontal: 12, minHeight: 52, ...SHADOW },
   vbarTxt: { flex: 1, fontFamily: F.bold, fontSize: 13.5, lineHeight: 18 },
   vbarGo: { fontFamily: F.bold, fontSize: 12 },
@@ -159,25 +223,33 @@ export const s = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: C.bg },
   sheet: { flex: 1, backgroundColor: C.bg },
   close: { color: C.ink, fontFamily: F.bold, fontSize: 14, padding: 12 },
-  claim: { backgroundColor: C.card, borderRadius: 18, padding: 16, gap: 8, ...SHADOW },
-  tag: { color: C.gold, fontFamily: F.bold, fontSize: 11.5, letterSpacing: 1.5, textTransform: 'uppercase' },
-  badge: { alignSelf: 'flex-start', borderRadius: 8, paddingVertical: 3, paddingHorizontal: 9 },
-  badgeTxt: { fontFamily: F.bold, fontSize: 11, letterSpacing: 0.4 },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, gap: 12 },
-  input: { backgroundColor: C.card, color: C.ink, fontFamily: F.medium, borderWidth: 1.5, borderColor: C.line, borderRadius: 16, paddingHorizontal: 14, minWidth: 100, minHeight: 50, textAlign: 'right', fontSize: 16 },
+  claim: { backgroundColor: C.card, borderRadius: 20, padding: 16, gap: 8, borderWidth: 1, borderColor: C.border, ...SHADOW },
+  tag: { color: C.gold, fontFamily: F.bold, fontSize: 11.5, letterSpacing: 1.4, textTransform: 'uppercase' },
+  badge: { alignSelf: 'flex-start', borderRadius: 999, paddingVertical: 4, paddingHorizontal: 10 },
+  badgeTxt: { fontFamily: F.bold, fontSize: 11, letterSpacing: 0.3 },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, gap: 10 },
+  input: { backgroundColor: C.card, color: C.ink, fontFamily: F.medium, borderWidth: 1.5, borderColor: C.line, borderRadius: 16, paddingHorizontal: 14, minWidth: 100, minHeight: 48, textAlign: 'right', fontSize: 15.5 },
   inputWide: { width: '100%', textAlign: 'left' },
-  tabs: { flexDirection: 'row', backgroundColor: C.card, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 8, paddingTop: 8, paddingBottom: 10, ...SHADOW, shadowOffset: { width: 0, height: -4 } },
-  tab: { flex: 1, paddingVertical: 10, alignItems: 'center', minHeight: 48, justifyContent: 'center', borderRadius: 18 },
+  searchWrap: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderWidth: 1.5, borderColor: C.line, borderRadius: 18, paddingHorizontal: 14, minHeight: 50, gap: 8, ...SHADOW },
+  searchInput: { flex: 1, color: C.ink, fontFamily: F.medium, fontSize: 15.5, paddingVertical: 10 },
+  headerPill: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 999, paddingHorizontal: 12, minHeight: 38, justifyContent: 'center' },
+  headerPillTxt: { color: C.ink, fontFamily: F.bold, fontSize: 12.5 },
+  tabs: { flexDirection: 'row', backgroundColor: C.card, borderTopWidth: 1, borderTopColor: C.border, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 8, paddingTop: 8, paddingBottom: 10, ...SHADOW, shadowOffset: { width: 0, height: -4 } },
+  tab: { flex: 1, paddingVertical: 7, alignItems: 'center', minHeight: 52, justifyContent: 'center', borderRadius: 18, gap: 2 },
   tabActive: { backgroundColor: C.soft },
-  tabTxt: { color: C.muted, fontFamily: F.medium, fontSize: 12.5 },
+  tabIcon: { color: C.muted, fontSize: 15, lineHeight: 17 },
+  tabIconOn: { color: C.gold },
+  tabTxt: { color: C.muted, fontFamily: F.medium, fontSize: 11.5 },
   tabOn: { color: C.gold, fontFamily: F.bold },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { backgroundColor: C.card, borderWidth: 1.5, borderColor: C.line, borderRadius: 14, paddingVertical: 8, paddingHorizontal: 14, minHeight: 44, justifyContent: 'center' },
+  chip: { backgroundColor: C.card, borderWidth: 1.5, borderColor: C.line, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 14, minHeight: 42, justifyContent: 'center' },
   chipOn: { backgroundColor: C.ink, borderColor: C.ink },
-  chipTxt: { color: C.ink, fontFamily: F.medium, fontSize: 14 },
-  chipTxtOn: { color: '#FFFFFF', fontFamily: F.bold, fontSize: 14 },
-  brand: { color: C.ink, fontFamily: F.title, fontSize: 27, letterSpacing: -0.8 },
-  header: { paddingHorizontal: 20, paddingTop: 10, paddingBottom: 8, gap: 4 },
+  chipTxt: { color: C.ink, fontFamily: F.medium, fontSize: 13.5 },
+  chipTxtOn: { color: '#FFFFFF', fontFamily: F.bold, fontSize: 13.5 },
+  brand: { color: C.ink, fontFamily: F.title, fontSize: 25, letterSpacing: -0.8 },
+  header: { paddingHorizontal: 18, paddingTop: 8, paddingBottom: 10, gap: 6, borderBottomWidth: 1, borderBottomColor: C.border, backgroundColor: C.bg },
+  primaryBtn: { backgroundColor: C.ink, borderRadius: 999, minHeight: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20, ...SHADOW },
+  primaryBtnTxt: { color: '#FFFFFF', fontSize: 15.5, fontFamily: F.bold },
   index: { flexDirection: 'row', alignItems: 'baseline', gap: 14, paddingVertical: 14 },
   num: { color: C.gold, fontFamily: F.heading, fontSize: 14, width: 26 },
 });
