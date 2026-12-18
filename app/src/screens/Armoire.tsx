@@ -56,13 +56,14 @@ export function Armoire({ armoire, writable, onChange, onOpen, onWipe, onCheck }
   );
 
   return (
-    <ScrollView contentContainerStyle={s.pad}>
+    <ScrollView contentContainerStyle={s.pad} keyboardShouldPersistTaps="handled">
       <HeroBanner
+        compact
         image={UI_ART.armoire}
-        kicker="STOCKAGE LOCAL UNIQUEMENT"
+        kicker="STOCKAGE LOCAL NON CHIFFRÉ"
         title="Mon armoire"
-        subtitle="Vos plantes favorites et vos profils familiaux restent sur ce téléphone. Le stockage local n’est PAS chiffré : évitez un appareil partagé."
-        stats={[`${favs.length} favorite${favs.length > 1 ? 's' : ''}`, `${armoire.profiles.length}/${MAX_PROFILES} profils`, `Actif : ${current.name}`]}
+        subtitle="Vos plantes et profils restent uniquement sur ce téléphone."
+        stats={[`${favs.length} favorite${favs.length > 1 ? 's' : ''}`, `${armoire.profiles.length}/${MAX_PROFILES} profils`]}
       />
 
       {!writable && <Text style={s.warn}>Lecture impossible : rien ne sera enregistré tant que l’app n’a pas pu lire votre armoire.</Text>}

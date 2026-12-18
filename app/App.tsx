@@ -64,15 +64,15 @@ function Shell() {
       <StatusBar barStyle="dark-content" backgroundColor={C.bg} />
       <View style={s.header}>
         <View style={s.row}>
-          <Text style={s.brand} accessibilityRole="header">
+          <Text style={s.brand} accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit>
             Apothecaria<Text style={{ color: C.gold }}>.</Text>
           </Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 0 }}>
             <Tap onPress={() => setDietsOpen(true)} accessibilityRole="button" accessibilityLabel="Ouvrir Régimes alimentaires" style={s.headerPill}>
-              <Text style={s.headerPillTxt}>Régimes</Text>
+              <Text style={s.headerPillTxt} numberOfLines={1}>Régimes</Text>
             </Tap>
             <Tap onPress={() => setAbout(true)} accessibilityRole="button" accessibilityLabel="Ouvrir Sources et méthode" style={s.headerPill}>
-              <Text style={s.headerPillTxt}>Sources</Text>
+              <Text style={s.headerPillTxt} numberOfLines={1}>Sources</Text>
             </Tap>
           </View>
         </View>
@@ -100,7 +100,7 @@ function Shell() {
               accessibilityLabel={k.label}
             >
               <Text style={[s.tabIcon, on && s.tabIconOn]} accessibilityElementsHidden importantForAccessibility="no">{k.icon}</Text>
-              <Text style={[s.tabTxt, on && s.tabOn]}>{k.label}</Text>
+              <Text style={[s.tabTxt, on && s.tabOn]} numberOfLines={1} adjustsFontSizeToFit>{k.label}</Text>
             </Pressable>
           );
         })}

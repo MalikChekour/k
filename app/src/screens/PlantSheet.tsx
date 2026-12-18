@@ -1,6 +1,6 @@
 import React from 'react';
 import { Image, Modal, Pressable, ScrollView, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Claim, PlantData } from '../safety';
 import { POSOLOGY_NOTE, RUBRICS, groupClaims } from '../library';
 import { bundle } from '../bundle';
@@ -74,29 +74,28 @@ function ClaimView({ c }: { c: Claim }) {
   );
 }
 
-/** Fiche plante : grande photo (ou motif dessiné), puis affirmations regroupées par rubrique. Les rubriques vides le disent explicitement. */
+/** Fiche plante : photo bien cadrée (ou motif dessiné), puis affirmations regroupées par rubrique. */
 export function PlantSheet({ plant, onClose, favorites, writable, onToggleFav }: {
   plant: PlantData | null; onClose: () => void; favorites: string[]; writable: boolean; onToggleFav: (id: string) => void;
 }) {
-  const insets = useSafeAreaInsets();
   const groups = plant ? groupClaims(plant.claims) : null;
   const st = plant ? styleFor(plant) : null;
   const photo = plant ? PLANT_PHOTOS[plant.id] : undefined;
   return (
     <Modal visible={!!plant} animationType="slide" onRequestClose={onClose}>
-      <View style={s.sheet}>
+      <SafeAreaView style={s.sheet} edges={['top', 'bottom']}>
         {plant && groups && st && (
-          <ScrollView contentContainerStyle={{ paddingBottom: 56 + insets.bottom }}>
-            <View style={{ height: photo ? 350 : 260, backgroundColor: st.tint, overflow: 'hidden' }}>
+          <ScrollView contentContainerStyle={{ paddingBottom: 36 }}>
+            <View style={{ height: photo ? 280 : 210, backgroundColor: st.tint, overflow: 'hidden' }}>
               {photo
-                ? <Image source={photo} style={{ position: 'absolute', width: '100%', height: '100%' }} resizeMode="cover" accessibilityLabel={`Photo : ${plant.fr}`} />
-                : <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingTop: 30 }}><Bloom st={st} size={140} /></View>}
+                ? <Image source={photo} style={{ width: '100%', height: '100%' }} resizeMode="cover" accessibilityLabel={`Photo : ${plant.fr}`} />
+                : <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><Bloom st={st} size={132} /></View>}
               <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Fermer la fiche"
-                style={{ position: 'absolute', top: insets.top + 10, left: 16, minHeight: 44, justifyContent: 'center', backgroundColor: '#FFF8EAEB', borderWidth: 1, borderColor: C.line, borderRadius: 999, paddingHorizontal: 16 }}>
+                style={{ position: 'absolute', top: 12, left: 16, minHeight: 42, justifyContent: 'center', backgroundColor: '#FFF8EAEB', borderWidth: 1, borderColor: C.line, borderRadius: 999, paddingHorizontal: 16 }}>
                 <Text style={[s.close, { padding: 0 }]}>← Retour</Text>
               </Pressable>
             </View>
-            <View style={{ marginTop: -32, backgroundColor: C.bg, borderTopLeftRadius: 32, borderTopRightRadius: 32, paddingHorizontal: 20, paddingTop: 24, gap: 5 }}>
+            <View style={{ marginTop: -18, backgroundColor: C.bg, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 18, paddingTop: 20, gap: 5 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: st.color }} />
                 <Text style={s.tag}>{plant.part}</Text>
@@ -109,7 +108,7 @@ export function PlantSheet({ plant, onClose, favorites, writable, onToggleFav }:
                   <Text style={s.warn}>{g.note}</Text>
                 </View>
               ))}
-              <View style={{ marginTop: 12, alignSelf: 'flex-start' }}>
+              <View style={{ marginTop: 10, alignSelf: 'flex-start' }}>
                 <Chip
                   label={favorites.includes(plant.id) ? 'Dans mon armoire \u2713' : '+ Ajouter à mon armoire'}
                   on={favorites.includes(plant.id)}
@@ -138,7 +137,7 @@ export function PlantSheet({ plant, onClose, favorites, writable, onToggleFav }:
             </View>
           </ScrollView>
         )}
-      </View>
+      </SafeAreaView>
     </Modal>
   );
 }

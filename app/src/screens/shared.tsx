@@ -1,5 +1,5 @@
 import React from 'react';
-import { Animated, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { ImageSourcePropType } from 'react-native';
 import type { Assessment, Alert as SafetyAlert } from '../safety';
 import { severityLabel } from '../library';
@@ -19,40 +19,62 @@ export const SEV_COLOR: Record<string, string> = {
 };
 export const EDU = 'Information éducative, non médicale. Ne remplace pas l’avis d’un pharmacien ou d’un médecin.';
 
-/** Bouton qui répond au toucher : léger rebond au lieu d'un simple changement d'opacité. */
+/** Bouton réactif sans blocage d'animation lors des défilements Android. */
 export function Tap({ onPress, style, children, ...rest }: React.ComponentProps<typeof Pressable> & { children?: React.ReactNode }) {
-  const v = React.useRef(new Animated.Value(1)).current;
-  const to = (x: number) => Animated.spring(v, { toValue: x, useNativeDriver: true, speed: 40, bounciness: 8 }).start();
   return (
-    <Pressable onPress={onPress} onPressIn={() => to(0.97)} onPressOut={() => to(1)} {...rest}>
-      <Animated.View style={[style as object, { transform: [{ scale: v }] }]}>{children as React.ReactNode}</Animated.View>
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [style as object, pressed && { opacity: 0.88, transform: [{ scale: 0.985 }] }]}
+      {...rest}
+    >
+      {children}
     </Pressable>
   );
 }
 
-/** Apparition en fondu + glissement, échelonnée par l'index. */
-export function Reveal({ i = 0, children }: { i?: number; children: React.ReactNode }) {
-  const v = React.useRef(new Animated.Value(0)).current;
-  React.useEffect(() => {
-    Animated.timing(v, { toValue: 1, duration: 360, delay: Math.min(i, 8) * 45, useNativeDriver: true }).start();
-  }, []);
-  return <Animated.View style={{ opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }}>{children}</Animated.View>;
+/** Conservation de l'export pour compatibilité ; rendu immédiat pour éviter tout clignotement au filtrage. */
+export function Reveal({ children }: { i?: number; children: React.ReactNode }) {
+  return <>{children}</>;
 }
 
-/** Bannière éditoriale illustrée : illustration botanique plein cadre en haut, typographie sur parchemin dessous. */
+/** Bannière éditoriale illustrée : ratio 2:1 sans recadrage, ou version horizontale compacte pour les écrans d'outils. */
 export function HeroBanner({
-  image, kicker, title, subtitle, stats,
+  image, kicker, title, subtitle, stats, compact = false,
 }: {
   image: ImageSourcePropType;
   kicker?: string;
   title: string;
   subtitle?: string;
   stats?: string[];
+  compact?: boolean;
 }) {
+  if (compact) {
+    return (
+      <View style={s.heroCompact}>
+        <View style={s.heroCompactBody}>
+          {kicker ? <Text style={s.tag}>{kicker}</Text> : null}
+          <Text style={[s.h2, { fontSize: 21, lineHeight: 25 }]} accessibilityRole="header">{title}</Text>
+          {subtitle ? <Text style={s.muted} numberOfLines={3}>{subtitle}</Text> : null}
+          {stats && stats.length > 0 ? (
+            <View style={s.statRow}>
+              {stats.map((st, idx) => (
+                <View key={idx} style={s.statPill}>
+                  <Text style={s.statTxt}>{st}</Text>
+                </View>
+              ))}
+            </View>
+          ) : null}
+        </View>
+        <View style={s.heroCompactMedia}>
+          <Image source={image} style={s.heroCompactImg} resizeMode="contain" accessibilityElementsHidden importantForAccessibility="no" />
+        </View>
+      </View>
+    );
+  }
   return (
     <View style={s.hero}>
       <View style={s.heroMedia}>
-        <Image source={image} style={s.heroImg} resizeMode="cover" accessibilityElementsHidden importantForAccessibility="no" />
+        <Image source={image} style={s.heroImg} resizeMode="contain" accessibilityElementsHidden importantForAccessibility="no" />
       </View>
       <View style={s.heroBody}>
         {kicker ? <Text style={s.tag}>{kicker}</Text> : null}
@@ -72,7 +94,7 @@ export function HeroBanner({
   );
 }
 
-/** En-tête de section éditorial avec marqueur botanique et filet discret. */
+/** En-tête de section éditorial avec marqueur botanique et compteur. */
 export function SectionHeader({ label, count }: { label: string; count?: string | number }) {
   return (
     <View style={s.secHead}>
@@ -97,7 +119,7 @@ export function Source({ quote, url, source, reviewed }: { quote: string; url: s
         <Text style={s.link}>{open ? '▾ Masquer l’extrait officiel' : '▸ Voir l’extrait officiel'}</Text>
       </Pressable>
       {open && (
-        <View style={{ gap: 6, paddingBottom: 6 }}>
+        <View style={{ gap: 6, paddingBottom: 8 }}>
           <Text style={s.quote}>« {quote} »</Text>
           <Pressable onPress={() => Linking.openURL(url)} accessibilityRole="link" accessibilityLabel={`Source : ${source}`}>
             <Text style={s.link}>{source} ↗</Text>
@@ -117,7 +139,7 @@ const VERDICT: Record<string, { t: string; bg: string; fg: string; glyph: string
   aucune_alerte_dans_notre_base: { t: 'Aucune alerte dans notre base (ce n’est pas une garantie)', bg: '#DDF0E3', fg: '#14502F', glyph: '✓' },
 };
 
-/** Constat compact, destiné à rester collé en haut d'un écran défilant : il rend visible l'effet de chaque ajout. */
+/** Constat compact épinglé au-dessus du défilement : il rend visible l'effet de chaque ajout. */
 export function VerdictBar({ r, count, onPress }: { r: Assessment; count: number; onPress: () => void }) {
   const v = VERDICT[r.verdict];
   return (
@@ -184,38 +206,42 @@ export function SafetyReport({ r }: { r: Assessment }) {
   );
 }
 
-const SHADOW = { shadowColor: '#5C4315', shadowOpacity: 0.08, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 3 } as const;
+const SHADOW = { shadowColor: '#5C4315', shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 3 } as const;
 
 export const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: C.bg },
-  pad: { paddingHorizontal: 18, paddingTop: 14, gap: 14, paddingBottom: 42 },
-  h1: { color: C.ink, fontFamily: F.title, fontSize: 30, lineHeight: 35, letterSpacing: -0.9 },
-  h2: { color: C.ink, fontFamily: F.heading, fontSize: 19, lineHeight: 24, letterSpacing: -0.3 },
+  pad: { paddingHorizontal: 18, paddingTop: 12, gap: 14, paddingBottom: 42 },
+  h1: { color: C.ink, fontFamily: F.title, fontSize: 28, lineHeight: 33, letterSpacing: -0.8 },
+  h2: { color: C.ink, fontFamily: F.heading, fontSize: 18.5, lineHeight: 23, letterSpacing: -0.3 },
   h3: { color: C.gold, fontFamily: F.bold, fontSize: 12, letterSpacing: 1.4, textTransform: 'uppercase', marginTop: 16 },
-  latin: { color: C.muted, fontFamily: F.italic, fontSize: 15 },
-  body: { color: C.body, fontFamily: F.body, fontSize: 15.5, lineHeight: 24 },
+  latin: { color: C.muted, fontFamily: F.italic, fontSize: 14.5 },
+  body: { color: C.body, fontFamily: F.body, fontSize: 15.5, lineHeight: 23.5 },
   quote: { color: C.muted, fontFamily: F.italic, fontSize: 14, lineHeight: 21, paddingLeft: 12, borderLeftWidth: 3, borderLeftColor: C.sun },
-  muted: { color: C.muted, fontFamily: F.body, fontSize: 13.5, lineHeight: 19.5 },
+  muted: { color: C.muted, fontFamily: F.body, fontSize: 13.5, lineHeight: 19 },
   link: { color: C.gold, fontFamily: F.bold, fontSize: 13.5 },
   ok: { color: C.green, fontFamily: F.medium, fontSize: 12.5 },
   warn: { color: C.amber, fontFamily: F.medium, fontSize: 12.5, lineHeight: 18 },
-  notice: { color: C.muted, fontFamily: F.body, fontSize: 11.5, lineHeight: 16 },
-  hero: { backgroundColor: C.card, borderRadius: 26, borderWidth: 1, borderColor: C.border, overflow: 'hidden', ...SHADOW },
-  heroMedia: { height: 150, backgroundColor: C.cream, borderBottomWidth: 1, borderBottomColor: C.border },
+  notice: { color: C.muted, fontFamily: F.body, fontSize: 11.5, lineHeight: 15.5 },
+  hero: { backgroundColor: C.card, borderRadius: 24, borderWidth: 1, borderColor: C.border, overflow: 'hidden', ...SHADOW },
+  heroMedia: { width: '100%', aspectRatio: 2, backgroundColor: C.cream, borderBottomWidth: 1, borderBottomColor: C.border },
   heroImg: { width: '100%', height: '100%' },
-  heroBody: { paddingHorizontal: 18, paddingVertical: 16, gap: 6, backgroundColor: C.card },
-  statRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 },
-  statPill: { backgroundColor: C.cream, borderWidth: 1, borderColor: C.line, borderRadius: 999, paddingVertical: 4, paddingHorizontal: 10 },
-  statTxt: { color: C.ink, fontFamily: F.medium, fontSize: 12 },
-  secHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 },
+  heroBody: { paddingHorizontal: 16, paddingVertical: 14, gap: 5, backgroundColor: C.card },
+  heroCompact: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderRadius: 22, borderWidth: 1, borderColor: C.border, overflow: 'hidden', ...SHADOW },
+  heroCompactBody: { flex: 1, paddingHorizontal: 14, paddingVertical: 12, gap: 4 },
+  heroCompactMedia: { width: 136, alignSelf: 'stretch', backgroundColor: C.cream, borderLeftWidth: 1, borderLeftColor: C.border, justifyContent: 'center', alignItems: 'center', padding: 6 },
+  heroCompactImg: { width: '100%', aspectRatio: 4 / 3 },
+  statRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
+  statPill: { backgroundColor: C.cream, borderWidth: 1, borderColor: C.line, borderRadius: 999, paddingVertical: 3, paddingHorizontal: 9 },
+  statTxt: { color: C.ink, fontFamily: F.medium, fontSize: 11.5 },
+  secHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
   secDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: C.gold },
   secCount: { backgroundColor: C.soft, borderRadius: 999, paddingVertical: 2, paddingHorizontal: 9 },
   secCountTxt: { color: C.ink, fontFamily: F.bold, fontSize: 11.5 },
   sourceBox: { backgroundColor: '#FAF4E6', borderRadius: 14, paddingHorizontal: 12, borderWidth: 1, borderColor: '#EFE4CE', gap: 4, marginTop: 4 },
-  card: { backgroundColor: C.card, borderRadius: 22, padding: 16, gap: 8, borderWidth: 1, borderColor: C.border, ...SHADOW },
+  card: { backgroundColor: C.card, borderRadius: 20, padding: 15, gap: 8, borderWidth: 1, borderColor: C.border, ...SHADOW },
   verdict: { borderRadius: 22, padding: 18, gap: 10, ...SHADOW },
-  verdictTxt: { fontFamily: F.title, fontSize: 23, lineHeight: 28, letterSpacing: -0.5 },
-  vbar: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 18, paddingVertical: 10, paddingHorizontal: 12, minHeight: 52, ...SHADOW },
+  verdictTxt: { fontFamily: F.title, fontSize: 22, lineHeight: 27, letterSpacing: -0.5 },
+  vbar: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 18, paddingVertical: 10, paddingHorizontal: 12, minHeight: 50, ...SHADOW },
   vbarTxt: { flex: 1, fontFamily: F.bold, fontSize: 13.5, lineHeight: 18 },
   vbarGo: { fontFamily: F.bold, fontSize: 12 },
   glyph: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
@@ -223,31 +249,31 @@ export const s = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: C.bg },
   sheet: { flex: 1, backgroundColor: C.bg },
   close: { color: C.ink, fontFamily: F.bold, fontSize: 14, padding: 12 },
-  claim: { backgroundColor: C.card, borderRadius: 20, padding: 16, gap: 8, borderWidth: 1, borderColor: C.border, ...SHADOW },
-  tag: { color: C.gold, fontFamily: F.bold, fontSize: 11.5, letterSpacing: 1.4, textTransform: 'uppercase' },
+  claim: { backgroundColor: C.card, borderRadius: 20, padding: 15, gap: 8, borderWidth: 1, borderColor: C.border, ...SHADOW },
+  tag: { color: C.gold, fontFamily: F.bold, fontSize: 11, letterSpacing: 1.3, textTransform: 'uppercase' },
   badge: { alignSelf: 'flex-start', borderRadius: 999, paddingVertical: 4, paddingHorizontal: 10 },
   badgeTxt: { fontFamily: F.bold, fontSize: 11, letterSpacing: 0.3 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, gap: 10 },
   input: { backgroundColor: C.card, color: C.ink, fontFamily: F.medium, borderWidth: 1.5, borderColor: C.line, borderRadius: 16, paddingHorizontal: 14, minWidth: 100, minHeight: 48, textAlign: 'right', fontSize: 15.5 },
   inputWide: { width: '100%', textAlign: 'left' },
-  searchWrap: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderWidth: 1.5, borderColor: C.line, borderRadius: 18, paddingHorizontal: 14, minHeight: 50, gap: 8, ...SHADOW },
-  searchInput: { flex: 1, color: C.ink, fontFamily: F.medium, fontSize: 15.5, paddingVertical: 10 },
-  headerPill: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 999, paddingHorizontal: 12, minHeight: 38, justifyContent: 'center' },
+  searchWrap: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderWidth: 1.5, borderColor: C.line, borderRadius: 18, paddingHorizontal: 14, minHeight: 48, gap: 8, ...SHADOW },
+  searchInput: { flex: 1, color: C.ink, fontFamily: F.medium, fontSize: 15.5, paddingVertical: 8 },
+  headerPill: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 999, paddingHorizontal: 11, minHeight: 38, justifyContent: 'center' },
   headerPillTxt: { color: C.ink, fontFamily: F.bold, fontSize: 12.5 },
-  tabs: { flexDirection: 'row', backgroundColor: C.card, borderTopWidth: 1, borderTopColor: C.border, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 8, paddingTop: 8, paddingBottom: 10, ...SHADOW, shadowOffset: { width: 0, height: -4 } },
-  tab: { flex: 1, paddingVertical: 7, alignItems: 'center', minHeight: 52, justifyContent: 'center', borderRadius: 18, gap: 2 },
+  tabs: { flexDirection: 'row', backgroundColor: C.card, borderTopWidth: 1, borderTopColor: C.border, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: 6, paddingTop: 8, paddingBottom: 10, ...SHADOW, shadowOffset: { width: 0, height: -4 } },
+  tab: { flex: 1, paddingVertical: 6, paddingHorizontal: 2, alignItems: 'center', minHeight: 50, justifyContent: 'center', borderRadius: 16, gap: 2 },
   tabActive: { backgroundColor: C.soft },
   tabIcon: { color: C.muted, fontSize: 15, lineHeight: 17 },
   tabIconOn: { color: C.gold },
   tabTxt: { color: C.muted, fontFamily: F.medium, fontSize: 11.5 },
   tabOn: { color: C.gold, fontFamily: F.bold },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { backgroundColor: C.card, borderWidth: 1.5, borderColor: C.line, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 14, minHeight: 42, justifyContent: 'center' },
+  chip: { backgroundColor: C.card, borderWidth: 1.5, borderColor: C.line, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 13, minHeight: 40, justifyContent: 'center' },
   chipOn: { backgroundColor: C.ink, borderColor: C.ink },
   chipTxt: { color: C.ink, fontFamily: F.medium, fontSize: 13.5 },
   chipTxtOn: { color: '#FFFFFF', fontFamily: F.bold, fontSize: 13.5 },
-  brand: { color: C.ink, fontFamily: F.title, fontSize: 25, letterSpacing: -0.8 },
-  header: { paddingHorizontal: 18, paddingTop: 8, paddingBottom: 10, gap: 6, borderBottomWidth: 1, borderBottomColor: C.border, backgroundColor: C.bg },
+  brand: { color: C.ink, fontFamily: F.title, fontSize: 24, letterSpacing: -0.8, flexShrink: 1 },
+  header: { paddingHorizontal: 18, paddingTop: 8, paddingBottom: 8, gap: 4, borderBottomWidth: 1, borderBottomColor: C.border, backgroundColor: C.bg },
   primaryBtn: { backgroundColor: C.ink, borderRadius: 999, minHeight: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20, ...SHADOW },
   primaryBtnTxt: { color: '#FFFFFF', fontSize: 15.5, fontFamily: F.bold },
   index: { flexDirection: 'row', alignItems: 'baseline', gap: 14, paddingVertical: 14 },

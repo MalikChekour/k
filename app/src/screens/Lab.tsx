@@ -18,11 +18,15 @@ function InfusionCalc() {
   const claim = plant?.claims.find(c => c.id === inf.claim);
   const status = compareToRange(parseFloat(g.replace(',', '.')), inf.min_g, inf.max_g);
   const range = inf.min_g === inf.max_g ? `${inf.min_g} g` : `${inf.min_g} à ${inf.max_g} g`;
+  const chipLabel = (plantId: string, fullLabel: string) => {
+    const base = plants.find(p => p.id === plantId)?.fr ?? fullLabel.split(' : ')[0];
+    return fullLabel.includes('enfants') ? `${base} (enfants)` : base;
+  };
   return (
     <View style={{ gap: 12 }}>
       <SectionHeader label="INFUSION (TISANE) : DOSE UNITAIRE EMA" count={infusions.length} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingRight: 20 }}>
-        {infusions.map((x, i) => <Chip key={x.claim} label={x.label.split(' : ')[0] + (x.label.includes('enfants') ? ' (enfants)' : '')} on={i === idx} onPress={() => setIdx(i)} />)}
+        {infusions.map((x, i) => <Chip key={x.claim} label={chipLabel(x.plant, x.label)} on={i === idx} onPress={() => setIdx(i)} />)}
       </ScrollView>
       <View style={s.card}>
         <Text style={s.muted}>{inf.label}</Text>
@@ -90,13 +94,14 @@ function TinctureCalc() {
 /** Laboratoire : infusion (doses EMA citées) et teinture-mère (dilution théorique). */
 export function Lab() {
   return (
-    <ScrollView contentContainerStyle={s.pad}>
+    <ScrollView contentContainerStyle={s.pad} keyboardShouldPersistTaps="handled">
       <HeroBanner
+        compact
         image={UI_ART.lab}
         kicker="PRÉPARATIONS & MESURES"
         title="Laboratoire"
-        subtitle="Comparez une dose de tisane aux fourchettes EMA et calculez une dilution théorique de teinture mère."
-        stats={[`${bundle.infusions.length} infusions EMA`, 'Calculateur teinture']}
+        subtitle="Comparez une dose de tisane aux fourchettes EMA et calculez une dilution théorique."
+        stats={[`${bundle.infusions.length} infusions EMA`, 'Teinture mère']}
       />
       <InfusionCalc />
       <TinctureCalc />

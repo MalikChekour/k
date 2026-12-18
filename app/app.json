@@ -12,7 +12,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#FFF8EA",
+        "backgroundColor": "#FCF6E8",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -24,11 +24,11 @@
       "favicon": "./assets/favicon.png"
     },
     "scheme": "apothecaria",
-    "backgroundColor": "#FFF8EA",
+    "backgroundColor": "#FCF6E8",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#FFF8EA"
+      "backgroundColor": "#FCF6E8"
     }
   }
 }

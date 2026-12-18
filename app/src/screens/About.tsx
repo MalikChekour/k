@@ -1,6 +1,6 @@
 import React from 'react';
 import { Linking, Modal, Pressable, ScrollView, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { diets, plants } from '../bundle';
 import { sourcesOf } from '../library';
 import credits from '../data/credits.json';
@@ -19,14 +19,13 @@ const METHOD = [
 type Credit = { provider: string; author?: string | null; license: string; page_url: string };
 
 export function About({ visible, onClose }: { visible: boolean; onClose: () => void }) {
-  const insets = useSafeAreaInsets();
   const sources = sourcesOf(plants);
   const dietSources = diets.flatMap(d => d.sources.map(src => ({ dietFr: d.fr, ...src })));
   const photos = Object.entries(credits as Record<string, Credit>).map(([id, c]) => ({ id, fr: plants.find(p => p.id === id)?.fr ?? id, ...c }));
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
-      <View style={s.sheet}>
-        <ScrollView contentContainerStyle={{ padding: 18, paddingTop: insets.top + 12, paddingBottom: 56 + insets.bottom, gap: 12 }}>
+      <SafeAreaView style={s.sheet} edges={['top', 'bottom']}>
+        <ScrollView contentContainerStyle={{ padding: 18, paddingTop: 12, paddingBottom: 36, gap: 12 }}>
           <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Fermer Sources et méthode"
             style={{ alignSelf: 'flex-start', minHeight: 42, justifyContent: 'center', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 999, paddingHorizontal: 16 }}>
             <Text style={[s.close, { padding: 0 }]}>← Retour</Text>
@@ -73,7 +72,7 @@ export function About({ visible, onClose }: { visible: boolean; onClose: () => v
 
           <Text style={s.muted}>Hors périmètre pour l’instant : médecines traditionnelles chinoise et ayurvédique (aucune source vérifiée dans ce projet), et les plantes sans monographie EMA intégrée (une monographie = une plante, ajoutée par lots vérifiés).</Text>
         </ScrollView>
-      </View>
+      </SafeAreaView>
     </Modal>
   );
 }

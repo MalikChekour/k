@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
 import type { Profile } from '../safety';
 import { Chip, C, s } from './shared';
@@ -29,6 +29,15 @@ export function ProfileSummary({ profile }: { profile: Profile }) {
 /** Profil de santé : saisi et conservé sur le téléphone uniquement. Aucune donnée n'est envoyée. */
 export function ProfileEditor({ profile, onChange }: { profile: Profile; onChange: (p: Profile) => void }) {
   const [medsText, setMedsText] = useState((profile.meds ?? []).join(', '));
+
+  useEffect(() => {
+    const currentParsed = medsText.split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+    const incoming = profile.meds ?? [];
+    if (currentParsed.join('|') !== incoming.join('|')) {
+      setMedsText(incoming.join(', '));
+    }
+  }, [profile.meds]);
+
   const set = (patch: Partial<Profile>) => onChange({ ...profile, ...patch });
   const flags = profile.flags ?? [];
   const toggleFlag = (id: string) => set({ flags: flags.includes(id) ? flags.filter(x => x !== id) : [...flags, id] });

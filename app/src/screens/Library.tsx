@@ -10,9 +10,9 @@ import { F } from '../fonts';
 import { PLANT_PHOTOS } from '../plantPhotos';
 import { UI_ART } from '../uiArt';
 import { Bloom } from './Bloom';
-import { C, Chip, HeroBanner, Reveal, SectionHeader, Tap, s } from './shared';
+import { C, Chip, HeroBanner, SectionHeader, Tap, s } from './shared';
 
-/** Liste des plantes : bannière éditoriale, recherche rapide, filtres horizontaux et cartes botaniques. */
+/** Liste des plantes : bannière éditoriale, recherche rapide, filtres horizontaux et grille 2 colonnes bien cadrée. */
 export function Library({ onOpen, favorites, onToggleFav, writable }: {
   onOpen: (p: PlantData) => void; favorites: string[]; onToggleFav: (id: string) => void; writable: boolean;
 }) {
@@ -87,59 +87,57 @@ export function Library({ onOpen, favorites, onToggleFav, writable }: {
         </View>
       )}
 
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-        {list.map((p, i) => {
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 }}>
+        {list.map(p => {
           const st = styleFor(p);
           const fav = favorites.includes(p.id);
           const photo = PLANT_PHOTOS[p.id];
           return (
-            <View key={p.id} style={{ width: '47.5%', flexGrow: 1 }}>
-              <Reveal i={i}>
-                <Tap
-                  onPress={() => onOpen(p)}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Ouvrir la fiche ${p.fr}`}
-                  style={{
-                    backgroundColor: st.tint,
-                    borderRadius: 24,
-                    height: 232,
-                    overflow: 'hidden',
-                    justifyContent: 'flex-end',
-                    borderWidth: 1,
-                    borderColor: C.border,
-                  }}
-                >
+            <View key={p.id} style={{ width: '48.2%' }}>
+              <Tap
+                onPress={() => onOpen(p)}
+                accessibilityRole="button"
+                accessibilityLabel={`Ouvrir la fiche ${p.fr}`}
+                style={{
+                  backgroundColor: C.card,
+                  borderRadius: 22,
+                  overflow: 'hidden',
+                  borderWidth: 1,
+                  borderColor: C.border,
+                }}
+              >
+                <View style={{ height: 140, width: '100%', backgroundColor: st.tint, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
                   {photo
-                    ? <Image source={photo} style={{ position: 'absolute', width: '100%', height: '100%' }} resizeMode="cover" />
-                    : <View style={{ position: 'absolute', top: 20, left: 0, right: 0, alignItems: 'center' }}><Bloom st={st} size={92} /></View>}
+                    ? <Image source={photo} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
+                    : <Bloom st={st} size={86} />}
                   <View style={{ position: 'absolute', top: 10, left: 10, width: 10, height: 10, borderRadius: 5, backgroundColor: st.color, borderWidth: 1.5, borderColor: '#FFFFFF' }} />
-                  <View style={{ margin: 8, padding: 11, borderRadius: 18, backgroundColor: photo ? '#FFF8EAF5' : '#FFFFFFD9', borderWidth: 1, borderColor: '#EADFC9AA', gap: 2 }}>
-                    <Text style={[s.h2, { fontSize: 17, lineHeight: 21 }]} numberOfLines={2}>{p.fr}</Text>
-                    <Text style={[s.latin, { fontSize: 12.5 }]} numberOfLines={1}>{p.latin}</Text>
-                  </View>
-                </Tap>
-                <Pressable
-                  onPress={() => writable && onToggleFav(p.id)}
-                  hitSlop={8}
-                  accessibilityRole="checkbox"
-                  accessibilityState={{ checked: fav }}
-                  accessibilityLabel={fav ? `Retirer ${p.fr} de mon armoire` : `Ajouter ${p.fr} à mon armoire`}
-                  style={{ position: 'absolute', top: 6, right: 6, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
-                >
-                  <View style={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: 16,
-                    backgroundColor: fav ? C.gold : '#FFF8EAEB',
-                    borderWidth: 1,
-                    borderColor: fav ? C.gold : C.line,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}>
-                    <Text style={{ fontSize: 16, fontFamily: F.title, color: fav ? '#FFFFFF' : C.ink }}>{fav ? '✓' : '+'}</Text>
-                  </View>
-                </Pressable>
-              </Reveal>
+                </View>
+                <View style={{ paddingHorizontal: 11, paddingVertical: 10, minHeight: 74, justifyContent: 'center', borderTopWidth: 1, borderTopColor: C.border, gap: 2 }}>
+                  <Text style={[s.h2, { fontSize: 16, lineHeight: 20 }]} numberOfLines={2}>{p.fr}</Text>
+                  <Text style={[s.latin, { fontSize: 12 }]} numberOfLines={1}>{p.latin}</Text>
+                </View>
+              </Tap>
+              <Pressable
+                onPress={() => writable && onToggleFav(p.id)}
+                hitSlop={8}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: fav }}
+                accessibilityLabel={fav ? `Retirer ${p.fr} de mon armoire` : `Ajouter ${p.fr} à mon armoire`}
+                style={{ position: 'absolute', top: 4, right: 4, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
+              >
+                <View style={{
+                  width: 30,
+                  height: 30,
+                  borderRadius: 15,
+                  backgroundColor: fav ? C.gold : '#FFF8EAEB',
+                  borderWidth: 1,
+                  borderColor: fav ? C.gold : C.line,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}>
+                  <Text style={{ fontSize: 15, fontFamily: F.title, color: fav ? '#FFFFFF' : C.ink }}>{fav ? '✓' : '+'}</Text>
+                </View>
+              </Pressable>
             </View>
           );
         })}
