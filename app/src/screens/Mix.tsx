@@ -14,7 +14,7 @@ import { ProfileSummary } from './ProfileEditor';
 export function Mix({ profile }: { profile: Profile }) {
   const [cat, setCat] = useState<string>(bundle.usages[0]?.id ?? '');
   const [mix, setMix] = useState<Record<string, string>>({});
-  const ref = useRef<ScrollView>(null);
+  const ref = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const selected = Object.keys(mix);
   const hits = useMemo(() => plantsForUsage(bundle, bundle.usages, cat), [cat]);
   const report = assess(bundle, selected, profile);

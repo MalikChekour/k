@@ -15,7 +15,7 @@ import { ProfileSummary } from './ProfileEditor';
 export function Safety({ profile, seed }: { profile: Profile; seed?: string[] }) {
   const [sel, setSel] = useState<string[]>(seed ?? []);
   const [q, setQ] = useState('');
-  const ref = useRef<ScrollView>(null);
+  const ref = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const r = assess(bundle, sel, profile);
   const toggle = (id: string) => setSel(sel.includes(id) ? sel.filter(x => x !== id) : [...sel, id]);
   const nq = normalize(q);
@@ -36,7 +36,7 @@ export function Safety({ profile, seed }: { profile: Profile; seed?: string[] })
           kicker="CONTRÔLE DÉTERMINISTE & GRATUIT"
           title="Vérificateur de sécurité"
           subtitle="Croise vos plantes avec votre profil local (médicaments, grossesse, contre-indications EMA)."
-          stats={[`${bundle.rules.length} règles`, `${Object.keys(bundle.medications).length} classes`]}
+          stats={[`${bundle.rules.length} règles`, `${bundle.classes.length} classes`]}
         />
 
         <View style={s.card}>

@@ -61,7 +61,7 @@ function Shell() {
   if (!fontsReady) return <View style={s.root} />;
   return (
     <SafeAreaView style={s.root} edges={['top']}>
-      <StatusBar barStyle="dark-content" backgroundColor={C.bg} />
+      <StatusBar barStyle="dark-content" />
       <View style={s.header}>
         <View style={s.row}>
           <Text style={s.brand} accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit>
